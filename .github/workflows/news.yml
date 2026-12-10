@@ -9,11 +9,13 @@ on:
       timezone: America/New_York
     - cron: '23 */4 * * *'
       timezone: America/New_York
+    - cron: '*/15 * * * *'
+      timezone: America/New_York
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [test, preview, daily, weekly, nfl_scores, cod_events]
+        options: [test, preview, daily, weekly, nfl_scores, cod_events, live_fights]
         default: test
 permissions:
   contents: write
@@ -35,7 +37,7 @@ jobs:
           DISCORD_WEBHOOKS: ${{ secrets.DISCORD_WEBHOOKS }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_GUILD_ID: '1484725499845541890'
-          MODE: ${{ inputs.mode || (github.event.schedule == '37 18 * * 0' && 'weekly' || github.event.schedule == '47 9 * * 2,3' && 'nfl_scores' || github.event.schedule == '23 */4 * * *' && 'cod_events' || 'daily') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '37 18 * * 0' && 'weekly' || github.event.schedule == '47 9 * * 2,3' && 'nfl_scores' || github.event.schedule == '23 */4 * * *' && 'cod_events' || github.event.schedule == '*/15 * * * *' && 'live_fights' || 'daily') }}
       - if: always()
         run: |
           if [ -f state.json ]; then
