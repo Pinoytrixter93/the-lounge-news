@@ -137,5 +137,7 @@ for key,(label,query) in TOPICS.items():
   if key!='POSITIVE' and not weekly: rec['seen'].update({a['id']:now.isoformat() for a in selected})
   rec['seen']={i:d for i,d in rec['seen'].items() if (now-dt.datetime.fromisoformat(d)).days<30}; rec['runs']=(rec['runs']+[period])[-40:]
   if not preview: save()
- except Exception as e: errors.append(key); print(key, type(e).__name__,file=sys.stderr)
+ except Exception as e:
+ errors.append(key)
+ print(f'{key}: {type(e).__name__}: {e}',file=sys.stderr)
 if errors: sys.exit(1)
