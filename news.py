@@ -3,9 +3,9 @@ from urllib.parse import urlencode,urlparse
 import requests,feedparser
 from zoneinfo import ZoneInfo
 from pathlib import Path
-TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"')}
+TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"')},'LIVE_FIGHTS':('🥊 Live Fight Alerts','')
 QUOTES=['Progress is still progress when nobody is watching.','Make room for the things that make ordinary days better.','You can change direction without giving up on yourself.','Small promises kept to yourself can build lasting confidence.','Give yourself time to grow without comparing your timeline.','A difficult day does not erase the work you have done.','Enjoy the life you are building, not just the destination.']
-STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'
+STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'; live_fights_mode=mode=='live_fights'
 state=json.loads(STATE.read_text()) if STATE.exists() else {}; hooks=json.loads(os.getenv('DISCORD_WEBHOOKS') or '{}')
 def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',s))).strip().replace('@','＠')
 def save(): STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2))
@@ -28,7 +28,8 @@ CHANNEL_NAMES={
  'MUSIC':['music','music-news'],
  'POSITIVE':['positive-thoughts-quotes','positive-thoughts-and-quotes','positive-thoughts','positive-quotes','motivation'],
  'GAMING':['gaming-news','gaming','video-games'],
- 'COD':['call-of-duty','call-of-duty-news','cod','cod-news','callofduty']
+ 'COD':['call-of-duty','call-of-duty-news','cod','cod-news','callofduty'],
+ 'LIVE_FIGHTS':['sports']
 }
 BOT_TOKEN=os.getenv('DISCORD_BOT_TOKEN','').strip()
 GUILD_ID=os.getenv('DISCORD_GUILD_ID','').strip()
@@ -211,7 +212,49 @@ def cod_event_alerts():
    if not preview: save()
  rec['seen']={k:v for k,v in rec['seen'].items() if (now-dt.datetime.fromisoformat(v)).days<45}
  if not preview: save()
+def live_fight_alerts():
+ if 'LIVE_FIGHTS' not in CHANNELS:
+  print('LIVE_FIGHTS: #sports unavailable; skipped')
+  return
+ record=state.setdefault('LIVE_FIGHTS',{'seen':{}})
+ # Announce a card only after the provider marks it as actively in progress.
+ # No schedules, previews, results, or general news in #sports.
+ for league,display in (('ufc','UFC'),('pfl','PFL'),('bellator','Bellator')):
+  try:
+   r=requests.get('https://site.api.espn.com/apis/site/v2/sports/mma/'+league+'/scoreboard',
+       params={'limit':100},timeout=20,headers={'User-Agent':'TheLoungeNews/1.2'})
+   r.raise_for_status()
+   data=r.json()
+  except (requests.RequestException,ValueError) as exc:
+   print('LIVE_FIGHTS: '+display+' feed unavailable: '+type(exc).__name__)
+   continue
+  for event in data.get('events',[]):
+   if event.get('status',{}).get('type',{}).get('state')!='in': continue
+   eid=str(event.get('id') or '')
+   if not eid: continue
+   key=league+':'+eid
+   if key in record['seen']: continue
+   name=clean(event.get('name') or event.get('shortName') or display+' Fight Night')[:150]
+   links=event.get('links') or []
+   source=next((x.get('href') for x in links if isinstance(x,dict) and
+              str(x.get('href','')).startswith('https://www.espn.com/')),None)
+   msg='🔴 **LIVE FIGHTS NOW — '+display+'**\n**'+name.replace('*','')+'**'
+   if source: msg+='\n🥊 [Live event details]('+source+')'
+   else: msg+='\n🥊 [ESPN MMA coverage](https://www.espn.com/mma/)'
+   msg+='\n💬 Join the live fight discussion!'
+   if send('LIVE_FIGHTS',msg):
+    record['seen'][key]=now.isoformat()
+    save()
+    print('LIVE_FIGHTS: Announced '+key)
+ record['seen']={k:v for k,v in record['seen'].items()
+                 if (now-dt.datetime.fromisoformat(v)).days<35}
+ save()
 errors=[]
+if live_fights_mode:
+ try: live_fight_alerts()
+ except Exception as e:
+  errors.append('LIVE_FIGHTS')
+  print(f'LIVE_FIGHTS: {type(e).__name__}: {e}',file=sys.stderr)
 if cod_events_mode:
  try: cod_event_alerts()
  except Exception as e:
@@ -222,9 +265,10 @@ if nfl_scores_mode:
  except Exception as e:
   errors.append('NFL')
   print(f'NFL scores: {type(e).__name__}: {e}',file=sys.stderr)
-if not nfl_scores_mode and not cod_events_mode:
+if not nfl_scores_mode and not cod_events_mode and not live_fights_mode:
  for key,(label,query) in TOPICS.items():
 
+  if key=='LIVE_FIGHTS': continue
   if weekly and key=='NFL': continue
   if not preview and key not in CHANNELS and (BOT_TOKEN or key not in hooks): continue
   try:
