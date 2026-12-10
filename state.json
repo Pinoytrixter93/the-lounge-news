@@ -635,7 +635,7 @@
         "title": "Cowboys vs. Seahawks odds, picks, player props: Expert's NFL Week 13 best bets for Monday Night Football",
         "source": "CBS Sports",
         "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQczNiRjBzRHhiOEg3SkxIYzQzSlc2dlhIUnBxbEFwQUkybWFnSVlMTWFIMkp0U1RFTkJfTzZRUWdremJtTTNDS2JuV2pXaVlFVk9iNEJqcUhTUzA0VnVwTktMOFM4QXhXSkF3ZkhVdjRrWUxZVEU3eF9nOUNoeDBYMEg0ZERrbDhyQXMxeHZ2dENNaVM1ZC0xRFdnbmF5THE1MzJ0NjhwQmxuS3RQSTZwb0hQM19pT1hOUjh0TEp4VzVIaDhBT3RzaEdRNkpncWgwSkFKWTFR?oc=5",
-        "date": "2026-12-08T00:55:26+00:00"
+        "date": "2026-12-08T00:55:00+00:00"
       },
       "cd54c4ef7aabe45df96b9d6e68959e9fcc14fc0768c893b6f0e1c05121b05a3b": {
         "id": "cd54c4ef7aabe45df96b9d6e68959e9fcc14fc0768c893b6f0e1c05121b05a3b",
@@ -685,10 +685,18 @@
         "source": "Florida Gators",
         "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMnhJbnFiRnljdVdWMTVnQnhNR1BVS29MTzJqcm5EcUVncDRIRGVxNjltSjFTMGN0cHNZRmdZc0YwTmxrbGlwMTdKSXhXNm5xaWlwelZON25wZGRVbVF2Q3Jjb0h6UXlfTXRSTmw4RkR6eTZMYlpXQm1fbGNENGV3eg?oc=5",
         "date": "2026-12-08T20:34:27+00:00"
+      },
+      "2e84e5550ef183bb626442eb8547e322966bc59cf45df989e8df3322e7e8e76c": {
+        "id": "2e84e5550ef183bb626442eb8547e322966bc59cf45df989e8df3322e7e8e76c",
+        "title": "Next Woman Up: Veronica Behonick, Social Media Manager for the New England Patriots",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWGtBNEdtYzc0VG5pVFRjUVRVNnROTWNhMTd3bU5NcnJyd3hBOEduNGlTV29NdmJqRlc0UzlJODhBeDZfQllPUldvSkp1ZVBNTkh4X0IxS2ROenFxR3VkRkdwY0ZwbnBxMjVsQlQtWlY1V0htSWRfOWhGVG9FRnU4WEhobGJxRk9JQjNvb2dId0F5RS11VGZQTHc3cl93SUxpSUo3NHZBVXhDQQ?oc=5",
+        "date": "2026-12-09T19:11:25+00:00"
       }
     },
     "runs": [
-      "daily:2026-12-09"
+      "daily:2026-12-09",
+      "weekly:2026-12-07"
     ]
   }
 }
