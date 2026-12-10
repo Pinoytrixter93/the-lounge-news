@@ -1,0 +1,74 @@
+name: One-time Lounge fitness advice update
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fitness-advice-dec10.yml'
+permissions: {}
+concurrency:
+  group: lounge-news
+  cancel-in-progress: false
+jobs:
+  post:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Post verified December fitness advice in requested Lounge channel'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+    steps:
+      - name: Verify destinations and post confirmed updates once
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.error, unicodedata
+          g = '1484725499845541890'
+          data = json.loads("[{\"key\":\"FITNESS_ADVICE\",\"aliases\":[\"advice-fitness-influencers\"],\"entries\":[{\"terms\":[\"jeff nippard\",\"weekend\"],\"url\":\"https://jeffnippard.com/blogs/newsletter/how-effective-is-training-only-on-the-weekends\",\"body\":\"💪 **Only free to lift on weekends?**\\nJeff Nippard’s Dec. 8 newsletter makes the case that two well-planned workouts can still help you build muscle. His advice: track your weights and reps and work on improving them over time. Two days can work without being the ideal schedule for everybody.\"},{\"terms\":[\"rest between sets\",\"strength gains\"],\"url\":\"https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2032957/full\",\"body\":\"⏱️ **How long should you rest between sets?**\\nA December review of 21 trials didn’t find a clear winner for long-term strength gains. The practical takeaway: if rushing your rest costs you reps, give yourself more time before the next set.\\n\\nWhat’s your usual rest on a heavy set?\"}]}]")
+          token = os.environ.get('DISCORD_BOT_TOKEN','').strip()
+          if not token: raise SystemExit('Missing Lounge News bot credential.')
+          def request(method, path, data=None):
+              req = urllib.request.Request('https://discord.com/api/v10'+path, data=json.dumps(data).encode() if data is not None else None, method=method, headers={'Authorization':'Bot '+token,'Content-Type':'application/json','User-Agent':'TheLoungeNews/1.2'})
+              with urllib.request.urlopen(req, timeout=20) as response: return json.load(response)
+          def norm(s):
+              n = unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode('ascii')
+              return re.sub(r'[^a-z0-9]+','-',n).strip('-')
+          channels=request('GET','/guilds/'+g+'/channels')
+          index={}
+          for ch in channels:
+              if ch.get('type') in (0,5) and (ch.get('guild_id') in (None,g)):
+                  index.setdefault(norm(ch['name']), []).append(ch)
+          selected={}
+          for group in data:
+              key=group['key']
+              matches={ch['id']:ch for alias in group['aliases'] for ch in index.get(alias,[])}
+              matches = {key: value for key, value in matches.items() if key == '1496732036331733083'}
+              if len(matches)!=1:
+                  print('NO_UNIQUE_DESTINATION',key,flush=True)
+                  continue
+              ch=next(iter(matches.values()))
+              selected[key]=ch
+          failures=False
+          for group in data:
+              key=group['key']
+              if key not in selected: continue
+              ch=selected[key]
+              try:
+                  verified=request('GET','/channels/'+ch['id'])
+                  if verified.get('guild_id')!=g or norm(verified['name']) not in group['aliases'] or verified.get('type') not in (0,5):
+                      print('WRONG_DESTINATION',key,flush=True); failures=True; continue
+                  history=request('GET','/channels/'+ch['id']+'/messages?limit=100')
+                  lines=[norm(str(msg.get('content',''))) for msg in history]
+                  new=[e for e in group['entries'] if not any(e['url'] in str(msg.get('content','')) for msg in history) and not any(all(norm(term) in ln for term in e['terms']) for ln in lines)]
+                  if not new:
+                      print('ALREADY_COVERED',key,ch['id'],flush=True); continue
+                  body='\n\n'.join(e['body']+'\nSource: <'+e['url']+'>' for e in new)
+                  if len(body)>1950: raise ValueError('Post too long')
+                  response=request('POST','/channels/'+ch['id']+'/messages',{'content':body,'allowed_mentions':{'parse':[]},'flags':4})
+                  if response.get('channel_id') != ch['id'] or not str(response.get('id','')).isdigit(): raise ValueError('Unconfirmed response')
+                  print('POSTED',key,ch['id'],response['id'],flush=True)
+              except urllib.error.HTTPError as exc:
+                  print('HTTP_ERROR',key,exc.code,flush=True); failures=True
+              except Exception as exc:
+                  print('UNCONFIRMED',key,type(exc).__name__,flush=True); failures=True
+          if failures: sys.exit(1)
+          PY
