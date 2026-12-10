@@ -56,8 +56,19 @@ def find_channels():
  for key in TOPICS:
   override=str(CHANNEL_OVERRIDES.get(key,'')).strip()
   if override:
-   if any(str(ch['id'])==override for ch in text_channels): found[key]=override
-   else: print('Skipping '+key+': invalid channel override',file=sys.stderr)
+   # Resolve explicit IDs directly, including channels not returned in the guild listing.
+   try:
+    detail=api('GET','/channels/'+override)
+    if str(detail.get('guild_id'))!=GUILD_ID:
+     print('Skipping '+key+': channel belongs to a different server',file=sys.stderr)
+    elif detail.get('type') not in (0,5):
+     print('Skipping '+key+': ID is not a text or announcement channel',file=sys.stderr)
+    else:
+     found[key]=override
+   except requests.RequestException:
+    print('Skipping '+key+': channel lookup request failed',file=sys.stderr)
+   except RuntimeError as err:
+    print('Skipping '+key+': '+str(err),file=sys.stderr)
    continue
   for alias in CHANNEL_NAMES[key]:
    matches=index.get(alias,[])
