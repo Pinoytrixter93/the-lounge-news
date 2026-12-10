@@ -186,7 +186,7 @@ def cod_event_alerts():
  matches=[]
  for a in articles:
   if not any(name in a['source'].lower() for name in official): continue
-  if not re.search(r'\\b(live|livestream|stream|event|tournament|major|showcase|reveal|watch|broadcast|kickoff|championship)\\b',a['title'],re.I): continue
+  if not re.search(r'\b(live|livestream|stream|event|tournament|major|showcase|reveal|watch|broadcast|kickoff|championship)\b',a['title'],re.I): continue
   age=(now-dt.datetime.fromisoformat(a['date'])).total_seconds()
   if age<0 or age>72*3600: continue
   matches.append(a)
@@ -200,11 +200,11 @@ def cod_event_alerts():
   else:
    watch='https://www.twitch.tv/callofduty'
    youtube='https://www.youtube.com/channel/UC9YydG57epLqxA9cTzZXSeQ'
-  msg=('📢 **CALL OF DUTY — OFFICIAL EVENT ANNOUNCEMENT**\\n'
-       + '**'+a['title'][:165].replace('*','')+'**\\n'
-       + '📰 '+a['source'][:50]+' · [Event details]('+a['link']+')\\n'
-       + '📺 Official watch channels (check the announcement for the confirmed stream and start time):\\n'
-       + '[Twitch]('+watch+') · [YouTube]('+youtube+')\\n'
+  msg=('📢 **CALL OF DUTY — OFFICIAL EVENT ANNOUNCEMENT**\n'
+       + '**'+a['title'][:165].replace('*','')+'**\n'
+       + '📰 '+a['source'][:50]+' · [Event details]('+a['link']+')\n'
+       + '📺 Official watch channels (check the announcement for the confirmed stream and start time):\n'
+       + '[Twitch]('+watch+') · [YouTube]('+youtube+')\n'
        + '⏰ This is an event announcement, **not a verified live-now notification**.')
   if send('COD',msg):
    rec['seen'][a['id']]=now.isoformat()
