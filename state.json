@@ -1,0 +1,694 @@
+{
+  "NFL": {
+    "seen": {
+      "048ba263037b2798e1b25cef5e7fe6df55733b48802ce02c36fbf85b52883037": "2026-12-10T01:11:54.345785+00:00",
+      "a3e9d160ff8d8919f221d6c731961fc1567c539636cf9b280a98b38a99a8dfd9": "2026-12-10T01:11:54.345785+00:00",
+      "42dbd4616743dc5f176300d2ac4a4fe2383c4d760b403202439daa9bf1d4b29d": "2026-12-10T01:11:54.345785+00:00",
+      "9fbc9e26325e62ce7ca40aee58540eac35389afa1764091da04cc61f046a3540": "2026-12-10T01:11:54.345785+00:00"
+    },
+    "archive": {
+      "2e306704e2aec429d91f5408adf8f600d55b134fd2c405d662caa9546f25dfc8": {
+        "id": "2e306704e2aec429d91f5408adf8f600d55b134fd2c405d662caa9546f25dfc8",
+        "title": "Cowboys-Seahawks on 'Monday Night Football': What We Learned from Seattle's 36-10 win over Dallas",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbW5XbmRsWjlxU29FTGtuWnpUa1YzYjJ5QWpPOFFENXpRb1k1TmFsbmNYMEVTQlFsUjlBWlpweFF5Ni1ka1NuaVRnQ2dubE5ZTmZhRnV1cF8tLWhsMDdkanEtSzZFOTEwbjh1bkRtZnBBYjlwOXVsaG9UUUxOaERNQV9VQkI3M2l4TnVZbmVzdlQzWll5SlZnRDZjY1dsMzlMNnhrakU0UEFqQ0RuWGFUdHdJbU5wSnBfSnRz?oc=5",
+        "date": "2026-12-08T04:04:57+00:00"
+      },
+      "d70d05f2860bdd12a5a3951000d262ad6e3ec88d3e703bb1d685eca6c162f8fb": {
+        "id": "d70d05f2860bdd12a5a3951000d262ad6e3ec88d3e703bb1d685eca6c162f8fb",
+        "title": "How to watch every Sunday NFL football game during Week 13 of the 2026 season",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaHU0UjFSNjl5d3VpQTQyWlJTdG9feHRmb1puTzJhelg1alJRWHlBb2U5VUZrdkdfZmppNGNBTWJyTWNwNU1teTZMdXA2QTZjRW42ZnlzYS13b0dOTzQ3RXhscW1jNVdKbmZvVmdzTTk4VEphVWhNMnhhYWRXaDhMMkNzU2p1ZDNidlViS1ZZM1pvT0FLX25SZVJPZ2JRSmRYTkI3angxM3M1Q2dtS0FBcVN1bjNvalJxbkYtZGhHN2RjY3lWOVFsRw?oc=5",
+        "date": "2026-12-06T16:15:09+00:00"
+      },
+      "64c0a669ee050c9632552630137900b37a5793bb7e7cf78219fb4a4611d890a3": {
+        "id": "64c0a669ee050c9632552630137900b37a5793bb7e7cf78219fb4a4611d890a3",
+        "title": "Roethlisberger, Peterson, Gronkowski, Brown, Sherman advance in HOF voting",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOUpCdEExQXg4RlVlU0lMVEs3cF9nSDhGNlg4OXBkQTJ1RlhiQlNrMldLUm5wLWhtREFObm5hakw2NVQ0QlZxdVFKQ3dnSUVQNnFralE2SHFaUGtldTdDYzBxMVhlSWRnRk5DcElla29sbXhvUnVwMktvTUdpSWxickl3UVJDTnBLYjdkVl9DSFZmQzQ2RENLWVBWUkpBdw?oc=5",
+        "date": "2026-12-08T17:00:00+00:00"
+      },
+      "083148cd1add71ba990afc22430b1754659668039074e2ca2b9b3430f7705c1a": {
+        "id": "083148cd1add71ba990afc22430b1754659668039074e2ca2b9b3430f7705c1a",
+        "title": "25 players advance in voting process for Pro Football Hall of Fame Class of 2027",
+        "source": "Pro Football Hall of Fame",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSzlrNnU0MlFJS19LRkM3TURVN2VEeWlBMjFLRnMzdjY2aDFYdHoyMTFway1tdm51NzUyNVFUM3R1UEpld19qZWx4WlYwSllsVlBGWWZFeGFLTlc5WHcwLUtmU0FfZDFFYkR0dGpwanlKRFBRNDhuMzNmSUJWUE4wbzQ1NUJyRmY2ZzRTN29EYzA3YTB3blZJSTVodXN5RzhPOEJxVmRYLUpxVFFPNURQcklCZFUyWFU?oc=5",
+        "date": "2026-12-08T16:57:49+00:00"
+      },
+      "438ad6da3426c30db1c09726488cccb40f6feea672f83e0c1ee39d7d83429510": {
+        "id": "438ad6da3426c30db1c09726488cccb40f6feea672f83e0c1ee39d7d83429510",
+        "title": "Is there a Thursday Night Football game tonight? NFL Week 13 schedule",
+        "source": "USA Today",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTXJUbk5meFNRd0lwR2FBeGlISjRuNUlNMFFsa0pxR1NON1pBd05tTXREa2pRbmx5MW4yOFN2TnlOMjBHMVphNGZneTdLMHNVWVJ2SlpvelZDMXdFTHBfTl94eDJ0VFRzUXlTMHZIcWwyVHZxeG1ScTk1Nkc5bjNVZE1UcGdmLWl5aWdUSHlyemZEUmh2VG1XV1hZVzRaWElOWWtQZjF2RzFnRmNMcHkzcUJiVEZLWlI1VS10RzllanU?oc=5",
+        "date": "2026-12-04T17:03:00+00:00"
+      },
+      "569681395b705dbcff4000633a943d357f759eace5d71d171d985810fdf971b4": {
+        "id": "569681395b705dbcff4000633a943d357f759eace5d71d171d985810fdf971b4",
+        "title": "NFL Week 14 fantasy football rankings: Sleepers and insights for your playoff push",
+        "source": "The New York Times",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUkcxQ2FTa1BVbjVoSXhSTS02aUwyNktxSDFURnN6TkxJczdNcmcyQ3JCa18wMElfTmRmbU1sanRZVTJwbzdtUE0zb3hQM3NqNGRfdEZWWW1oSjMydm1VSXhoa25DeHdfZVpJQmthazM3WFBmMWZJeWxwVW1Db1dxeU05S2VoMGVKNTBia1NXU000ZGNlTkxWRzdqT2M1NUJ6WHZvWGVhTjZiVkpzdDVmYzdNRm40S1dV?oc=5",
+        "date": "2026-12-09T18:42:26+00:00"
+      },
+      "4b3c8208a5c74b53e2974b310437cdb0b9223ca340dbba117c62f6dcf68ec6cf": {
+        "id": "4b3c8208a5c74b53e2974b310437cdb0b9223ca340dbba117c62f6dcf68ec6cf",
+        "title": "What channel is Rams-Chiefs game tonight live? How to watch Thursday Night Football NFL game today",
+        "source": "IndyStar",
+        "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQOXN6THlWTU53dzhUTy1EYkduOVgwM0o1X3BSYVUwdVZZTk04YmZKaHdWWXNOd25LUV8zODFySmxDcVk4YkwyOVlral9NRXlFMlRYdDBFZlllOE80NExNSm1mcVBseEZORzFjcDVITEpIaXBYWUExRWRDUE9CbW0xd2J1bmxEN1RUUHQ1aGt1QWpIV2tjRnFaTE8zcU1zUU9VblJYME8tV3JnYUEwTkJvUTJlQURyRjZxMmJseU1mcjFwRWRySDBLdUZQN3czRllZaE5GdWRWMzlGSm4xcVMwZ2ZtNDlpX1RJSlBKSFNlQXU3QnpTU3BR?oc=5",
+        "date": "2026-12-03T22:07:00+00:00"
+      },
+      "a16eb89b16986e51537e7e119e11462a57b3e324aebefde9430760c5f0211d71": {
+        "id": "a16eb89b16986e51537e7e119e11462a57b3e324aebefde9430760c5f0211d71",
+        "title": "Chiefs-Rams on 'Thursday Night Football': What We Learned from Kansas City's 17-10 win",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNT19WMXVfelhyaDB1ME1YR0ZUeHJHejNtaDdqYUlKcjllMXQxOXVkZWhzSUNtM0JUTmhjNmpGdjM5TE5welJaWUs4UFlyR3NSOG9Xd0NEc04wZUtMdE5CNmdNa2ZuMjZfYXFvNU5BSHRyVE9rSU95ekUxaGpjLXV5N3ROeW00WEp4NjVfMUVwZ1B6eUlRa3NQMmI0dmVTYjFxaFVmWUtiTktBcml6?oc=5",
+        "date": "2026-12-04T01:05:00+00:00"
+      },
+      "8d9617fda863102ebc5eda53f13489a1bedd5f496f6f3f747c2a5cd37063a25f": {
+        "id": "8d9617fda863102ebc5eda53f13489a1bedd5f496f6f3f747c2a5cd37063a25f",
+        "title": "Rob Gronkowski, Adrian Peterson among 25 players being considered for Pro Football Hall of Fame's Class of 2027",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPSWQyQ1h6aWFGX2p1UnBOSkplOExPbHJaWGpZLTF6eGc0Zm9DSl9jbWRoM3Z1MER6WFo2a3ZJb0NaS3VEN00zUFRDa0puS2NudFI2VzYtajJaZVYzNXVCNjg5aEY3N29pa0gzMTJqblJzdkNod3gxVnJhbDFzWFg1ZjhRb1RNNHM4eGlUdXU5c0UxcEM2NV9YZTBuVGRFNWpmQUJoODR0UVZIYm10Y19KTEozYTk0RmJPaDRlTFhpZG9YclJxUml4bndiMVAyNUU3UkFfZzlaZEcxR2JWVmJNdFNWRUdCNUNaZFRnbGh6MFFoSU9FeEJBejhpUXZtTkZDMGR3djN3?oc=5",
+        "date": "2026-12-08T17:50:22+00:00"
+      },
+      "c971bd4ebf141c2a6dc839ebb7893b25b6ef11813f7b2d8c03337efa7cbd50f3": {
+        "id": "c971bd4ebf141c2a6dc839ebb7893b25b6ef11813f7b2d8c03337efa7cbd50f3",
+        "title": "2026 NFL fantasy football waiver wire, Week 14: WR Pat Bryant, QB Shedeur Sanders among top targets",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPc1kzX3pjSTQ2Y0RWRG0yQzhoOFVIcHo5X2M0V28yQWNjN2J0bGtsYXNEUThtTkNWVVhQQml6WkZReXJWUHN6TXZRbFlNN0g2Zm02emN2cmRBU2h5WXJ6aUhma1lTa0w0cV90aWdhcEF3UUZvdXcxMzQ2QTNVYVNsN3V6anlmenNfNFVNZFRJb252VFlaSnRrQ1hNRGdrdERzMzd3VUt3d2pLRTRPVlQzMkUyb0F1d1lSZ3kyRHdn?oc=5",
+        "date": "2026-12-07T16:25:43+00:00"
+      },
+      "a48f74baac20c279480b75a3199be3dbbfeb45b27b8b8b2973450b2bb1584e32": {
+        "id": "a48f74baac20c279480b75a3199be3dbbfeb45b27b8b8b2973450b2bb1584e32",
+        "title": "Michigan Football Reportedly Eyeing NFL Coaches",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQV0pwT3Nnd1pIM0ZDeHB6SWlwbkc3bjZuR29seWdKRGtDUTZIb0tURlVWcWFsY1BLVGhVcGJGNlN2Qm42YUw1N2NTbWNRbXdrLS1SQnhiMk1jUTNNZkVyV3RHZW56NTgxdV9DeG9fcnFWTlZtXzdORnRrZHRhT0Jsdlpscml5YWpCV0dlcVNuMjh4MnVMbGxpZEF0NnpFVjFqQUN1VjZuSHM?oc=5",
+        "date": "2026-12-07T13:18:54+00:00"
+      },
+      "babe0f2ef17c9400f7bd36fc023c1e134abbb620e527e53e11a11485422f16d9": {
+        "id": "babe0f2ef17c9400f7bd36fc023c1e134abbb620e527e53e11a11485422f16d9",
+        "title": "2027 NFL Draft underclassmen tracker: Which college football players intend to enter?",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcWdhT0ZMMnpUamNNdGdyR2tocVlMUnp6SDZXR0gwT2xkcTVORnFGY0VleW0yRVltS3cxYi11QmVWRmFXUmZCV3hTb21PSEI5WnJmbGw3bXFuUExtMkcwVWVhNE41dTBZLUhqYzFoeVlaVnhvMXhiaUVZTlUyVVlPLXNLQUl6SXpGdkxVSU1ZdGQ5eEplS1ZmaHF1Sms0Vml3b2hYNGdQMEY3ZWRp?oc=5",
+        "date": "2026-12-07T23:05:00+00:00"
+      },
+      "1673f9ac95a394c5a0add2f261bee3510da9023f31513b0c0dde401730206623": {
+        "id": "1673f9ac95a394c5a0add2f261bee3510da9023f31513b0c0dde401730206623",
+        "title": "2027 NFL Draft: Top 10 Senior Bowl prospects following 2026 college football regular season",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOYnotamR6UUZRdEhxR1JTVVE2VGdOODZYaC10cnc5VlBnX0o4MVhGVTctVF90R1ZSMlJETE03Z0ZzUXMxR0l1U2NncGZTUmxmdTV0dkxUMUtDdGRCWENycUQwSUYxUzZLbmgzZ284VmdDOUdoRGFobnllQzV0MkFjQ1pYNjg1NER2WDk3N0VvVE51bXlISlRoWkFlTDFJMWxQT1VOcGcyanRCTTBORmxsSTc4ampFZw?oc=5",
+        "date": "2026-12-03T18:30:00+00:00"
+      },
+      "d4a5636b18cf7870810429d71a9b6c9daeb956e134d208d6ba98f0558ada42c1": {
+        "id": "d4a5636b18cf7870810429d71a9b6c9daeb956e134d208d6ba98f0558ada42c1",
+        "title": "Premier Flag announces Chicago as inaugural home",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBNbjJXSlhQWVh5Y0lDUGxsS2h3U1pBV1dtcmZ5c0x1VVpkVHVoZVROdmRGVEwtYngxdHFEbm5ONGcxemNPR2R1OXlaWlNTM1kwT2dkX0RWandPSDJaZGR3WXRZU19NUTl6S0ZDYl9PYTRIdlM1Z0RZeEx1TXd6QQ?oc=5",
+        "date": "2026-12-08T15:17:33+00:00"
+      },
+      "7ff490a1d1b341dc7562687d3e5e1764d96121a5de7cbaf4c37b18513d288261": {
+        "id": "7ff490a1d1b341dc7562687d3e5e1764d96121a5de7cbaf4c37b18513d288261",
+        "title": "NFL Week 13 fantasy sleepers: QB Sam Darnold, WR Khalil Shakir have favorable matchups",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRzV2YUlsUFR2Y003UkxmQXFUWmxKQ0RUS2gycWtDem4xRVZCTGVFWjE2TVA3TGZ1SThLOXhXTDBnUWphNlFCSmZOSTR6RUlEVlFEb3BJcnVlWjF2Q1Q3RXpjR3pTdjhDUTEydXdVS043UHNmSEt4LVIzOUpmTFFndDIwNDZVMzhYeGU4amxpWjNuQWVVN1VTTzZvX2tUdHdTWHdFZndoYV9xOFhCbVE?oc=5",
+        "date": "2026-12-04T19:19:31+00:00"
+      },
+      "6faacfdcdaab087246b21f1088f93267cd77f5444fe933b7631588696384d8ab": {
+        "id": "6faacfdcdaab087246b21f1088f93267cd77f5444fe933b7631588696384d8ab",
+        "title": "NFL unveils official lineup of Super Bowl LXI events across Los Angeles",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUnBaQWhTNnF6U3hqZk4zWUlLdGR5bVFOZzNEWTdJbkwySHhIaGNaV3VyaS13Z19WaTBtQzkyWjhUMkwtU1IxbG1hVmM3eFBtWFhWek90TTJGbmctclk1RHNCREZmT3B2OVl4X01VVE4wOFFCMkRpUFB0TElUTDNWQjhBZ3lWSV9JWkJUSWU2SVBMWHJ3RllySTh6RjY?oc=5",
+        "date": "2026-12-03T19:01:34+00:00"
+      },
+      "1afc67809c7e298ee71374aaa329180e66bea66018ecb98ca7452845f5ff15b6": {
+        "id": "1afc67809c7e298ee71374aaa329180e66bea66018ecb98ca7452845f5ff15b6",
+        "title": "NFL Fantasy 2026 Start 'Em, Sit 'Em: Defenses for Week 14",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOUXNGakZCSW9jVHZiUnZ5dVVCeEtONWpTRUcyVERXcjM4OXJ5LUxIYWdybDUyc00wcncyX25GeXV1MzRRaUpWSVhselJHRnhfcUpsVWNXQW9Ld0RaTlZqYl9sZUZtc2psUlhrWk10MG1DdDByVkpxOEV5V0hBRDZmSW5oTDU?oc=5",
+        "date": "2026-12-09T17:13:52+00:00"
+      },
+      "48ac6ec4d5394deea59fd6a56b5947b23b21381633d99ef330344048825b53a2": {
+        "id": "48ac6ec4d5394deea59fd6a56b5947b23b21381633d99ef330344048825b53a2",
+        "title": "Georgia takes top spot in College Football Playoff; Utah, Notre Dame, Wake also receive byes",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNeFE2V01reWJYUGtuWWc4bjdyYURnQXdtMjlaTzRQOVJ3WDR6eHlGa2hoVmVNMk1Bb0c0ZkR1NjF2ZzBCSlBRakM0VTRKY1kybFJzUEJ3TGxVTW5wVjBzZUFSakNKc0N5enMwVkE2S1VzM2NMXzdvcm9RMl9SNlpyZUQ5WjZ1LVB3RUdHcnBlclpkWkdf?oc=5",
+        "date": "2026-12-06T17:45:07+00:00"
+      },
+      "00424f0e022f1cbeb585b186cc814dd74c5c9e3ca80442a4eda9ee706fc15faf": {
+        "id": "00424f0e022f1cbeb585b186cc814dd74c5c9e3ca80442a4eda9ee706fc15faf",
+        "title": "NFL Week 13 picks: Upset and score predictions, matchup breakdowns for every game",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAxaFdDckt0SUFYWEtlVWJNLUV5VklEU29iUlhsREk1TnFDOU53eUJuNUNGRVlEMG1ZNXpfaDdubHBOQUZYWk5uX3lvaHl0RHllUVpPWEY3YUpaLWJVSGVQUjZoSkxHRDVFV1E?oc=5",
+        "date": "2026-12-03T18:39:59+00:00"
+      },
+      "907f1402dc2c1de579ca31975e3ff08428ea0b5f749e3a75a58e9a503090a0e8": {
+        "id": "907f1402dc2c1de579ca31975e3ff08428ea0b5f749e3a75a58e9a503090a0e8",
+        "title": "NFL Fantasy 2026 Start 'Em, Sit 'Em: Wide receivers for Week 14",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdExSZDdhQ0VqWENxeEpUSjY0Ui16c3l4U2xubjNVSjIzS09xX0NhNWpsN1FCZHotdUxlc2dVdTJMSHh5UFJtTGdTZlVJUXF2eW5jNi1pZ2xzWVFUem1VVnAtbUljYmFRbHRZazZ1djJPUzRSSkk4bXdPQ0RSZzNtVlJwckF0X3l2YVRLaw?oc=5",
+        "date": "2026-12-09T17:13:46+00:00"
+      },
+      "db7a4c319ad7acfba054793865c8d44c7ec0e9f09d28767ca144d9be599effb0": {
+        "id": "db7a4c319ad7acfba054793865c8d44c7ec0e9f09d28767ca144d9be599effb0",
+        "title": "Week 13 Thursday night inactives: Kansas City Chiefs at Los Angeles Rams",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeGNreXg5M1dnTG0xbW9KQlB5eDJUU0RmVzBJSl95QXI3WklYY1JRRC1rWHBqQUljcnlOdE4xaDB3Z2pvUlpMRjd5cmJabmt5eFp0X2gwalc2TTZ3d2JHRnBNVURDUFQyTmplVjI5d0QxcmVOYXl4dmc5Qmh5aHpqTHQ0SGhxbjQ4MVRub0h3NkRZQ0ZWRS1ZQlBzZUc?oc=5",
+        "date": "2026-12-03T23:58:05+00:00"
+      },
+      "52974269bb614c0b995e483db1b1b0520f1a2a124f14fde6efdbc35fdc032bef": {
+        "id": "52974269bb614c0b995e483db1b1b0520f1a2a124f14fde6efdbc35fdc032bef",
+        "title": "Bills QB Josh Allen admits he's struggling, but don't call it a funk",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5wNXRRMUhodGVOeS1LN1c2bll0NE05bnBBSkdGZzlhMDBKM29qWVFSM2pEb0hWUjNSQzFSNTVRV1pBa25Ed1VrMElQYnl3U0phSlgwNEVFb0tSbzlaQzFJV3hvZVFfTlZmd2Z1WHVLZVk0RkRVSFI5OFFhNVA?oc=5",
+        "date": "2026-12-03T14:30:53+00:00"
+      },
+      "ec24f103659e56a208d51145caf37451da3d6666bd86473c52b45b5fd56a2c21": {
+        "id": "ec24f103659e56a208d51145caf37451da3d6666bd86473c52b45b5fd56a2c21",
+        "title": "What channel is Texans-Steelers game tonight live? How to watch Sunday Night Football game today",
+        "source": "IndyStar",
+        "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPMTRTRU9KSHZJTk4xLWZaazVNeXRmQm5Rc3l1ckZHWXBhMHV0MjYya0NMZDVDTm5qdEVqeVlBcnc5dUpfMGdtdVJ3WDVvRW5uZGg3d2dialNIRHlCVGtrZEVPYmtGVTdTWng5X0x1QmZqd2JHMnllUjhYMmlmQ1RBS05HeldTMHVrMElRSUtDN0tLUmJIdTlwWXV0NnU5eUNnQ0tieEk2VlM1b1ZERkVqVUNtVWs4SEI1UUxGOXFDaE9qcExLYmxlVXVyWlBWeHMybk9qQXlwdmZ6d0thN0tqNXdSV0d4b3hBSnBUeGozRzN1VC1IVFJXRWJB?oc=5",
+        "date": "2026-12-06T22:07:00+00:00"
+      },
+      "84760e0e5fb9def28deebcc2f49f135c06ea698c72c1188040f475d27bdcf50a": {
+        "id": "84760e0e5fb9def28deebcc2f49f135c06ea698c72c1188040f475d27bdcf50a",
+        "title": "What NFL games are on today: TV channels, live stream info, kickoff times for Week 13",
+        "source": "NBC Sports",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQU2xOS0pGR1Z5MzBGaHRWYnBtb0QzVXBsUGkwWm1JNmVoUThwNk5BYlFmcUlFZUQySF8xc19NRk9pd2RpYUE5NmdVNXV5MEdiN0xMMk8yODRkMW5nQzFNeGk3QUNrOEFtQUR3bmtDWnF3eXdCb3F6Y2F5NHh3bWNWUDBMb0ZCcGxtN0ozV0V4U1NPYXpkVXg5WmsxTXcxallldVllZjUtQW5UU09QMkZtWF95NlRQUVpr?oc=5",
+        "date": "2026-12-06T10:02:45+00:00"
+      },
+      "0c136063921ae5aa05f56cc6d4607729c4770784299563daba8d4a3318fbcb79": {
+        "id": "0c136063921ae5aa05f56cc6d4607729c4770784299563daba8d4a3318fbcb79",
+        "title": "NFL Power Rankings, Week 14: Bills, Bengals fall after stunning losses; Steelers crack top 10",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5rRXF2TFFlZWNuZF9Yc3FEdUlCTmlzWTlvSXJ0UE9TTXBpZl9hZk9DU2lQY2RHbGhQcUFTOWdFSEcwcVVLbzhPZTlrdWpUN1lKREJQNlUzY2VzckNvTm4wLWtWZnl4RkN2WWdiTVRRLTJCa1BacXc?oc=5",
+        "date": "2026-12-08T16:40:06+00:00"
+      },
+      "e0ff9549ae7683a6ffb0d0fa6906bf26620570182c759f41fe616883b83f94e3": {
+        "id": "e0ff9549ae7683a6ffb0d0fa6906bf26620570182c759f41fe616883b83f94e3",
+        "title": "NFL Fantasy 2026 Start 'Em, Sit 'Em: Quarterbacks for Week 14",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbDJrdlhOWlBTak1xUmM0QndkOThHODhhT1Z5bkdEVzNtMHp1QUxCT0FZVHdmVkNnWUd2VnZOZW8xY3BDLWoyWGVLeVk0cjZSLWhmWHF2OWlIaGJLZ2YtTjRzQkdtUVZMOU5CUFNMeElsbzREb0NFQzJLelJIcS10N21kaDVrXzNGX1E?oc=5",
+        "date": "2026-12-09T17:13:41+00:00"
+      },
+      "456e38e466260ca26ffd98ea201d91b3bb1a258167740f77578aa4dc21fd953b": {
+        "id": "456e38e466260ca26ffd98ea201d91b3bb1a258167740f77578aa4dc21fd953b",
+        "title": "NFL-backed flag football league plans to build stadium at former Lincoln Yards",
+        "source": "Chicago Sun-Times",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVU5wazZCakZKbEw5YWtncmFnR2JrZDZkUXJjY192NklPdGhZR2Rac2ZzMmdJcUpSbTlpamVMUHFlWU8xZ2VhZlBhRTV5LXFqdjdwa3JxdWw1UDdRWUYzRGJJMW1aTHNhclViZWZLbTVyVlR6em5jUEgzNEo4NXNBMzJCQkRKRm05ZGpTYmhSR3JBenptQnZEb3JBQUNfQW9sUXRyRnVPcEVCaklqZmlQbm84THBMUW55?oc=5",
+        "date": "2026-12-08T22:35:00+00:00"
+      },
+      "4872e95bef8080cacd7de9fd9b47c97ed434fb67d0eb51eb9234d94efe23b605": {
+        "id": "4872e95bef8080cacd7de9fd9b47c97ed434fb67d0eb51eb9234d94efe23b605",
+        "title": "NFL flag football stadium coming to former Lincoln Yards site",
+        "source": "Crain's Chicago Business",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWFlMTUJxcFhzWkJTSThEZTZ0OUdxdENfdzlkUlhrbGZEZVM4UGV2a29FSFQ4YlFhZGszTmVkVkFMRWtJanFJT0s2NGd5amlLV2pMYklLZkVNeHdSR2U1Q2pzN0NPbjNPWGRTZGxiNkU0eVB0cjFmWDFrcmpUeWNlckFLMkgtRXk0ZlRtZkk1bEtfUmZuaERoYUh0ZTBfcUtKLXdneDJCX1BEZw?oc=5",
+        "date": "2026-12-08T17:34:48+00:00"
+      },
+      "13696b69efc511ece591f90609ac5319f7e9f5efd7750b7b86e59b399f6c05ce": {
+        "id": "13696b69efc511ece591f90609ac5319f7e9f5efd7750b7b86e59b399f6c05ce",
+        "title": "Eli Manning advances in voting for Pro Football Hall of Fame Class of 2027",
+        "source": "Giants.com",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPb2wyYmVwcjRDWUo1dGFSbmF0R01QcFFDRlZRRXM3ZXFmNE9lTFhoMjFWYTVsVm5GUEtOQm9VSUNkbnBwbjRQRzhCbHpRdnJhdldvektrT1JMTmlIYWRGdFFMN0p4aVFaeHd5MlhRbDFEMlJfSWUyaWJCYl9OQ0RMWjFCTW94NEtURnFRa2Z2dzRKQmpZRjRRTllIcUplb2xPcTNjVQ?oc=5",
+        "date": "2026-12-08T17:04:44+00:00"
+      },
+      "36e8a2681b43ab6853f5a8f6f151206b3146249d68c71eaeaa1a494613daaa8f": {
+        "id": "36e8a2681b43ab6853f5a8f6f151206b3146249d68c71eaeaa1a494613daaa8f",
+        "title": "NFL Fantasy 2026 Start 'Em, Sit 'Em: Kickers for Week 14",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZElhVXIzRE1iSDdMSVVUY2xPckZsYm5yT1g1MGV4UmNLM2EwRHNRRWJpQWw2eEVJUmZGVWxfVkhWOFN3UHlQTHhjQ3BrRy0zZWRVTzR1SUdiZElMczdjSUlnUGtZT0VKY0hseUlXVmdFR1RiWHFTX09ucERUaURvai1abw?oc=5",
+        "date": "2026-12-09T17:13:55+00:00"
+      },
+      "dd7ded35e0fbba4ec81a0ac6a8d669128ce6118f5aa550f5011a4451396b993a": {
+        "id": "dd7ded35e0fbba4ec81a0ac6a8d669128ce6118f5aa550f5011a4451396b993a",
+        "title": "NFL Week 13 inactives: Players ruled out for Sunday's 12 games",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaFZ0YW5IVFA1VVpuS0JqWTVYRTFtYy1UVHFLOWdOUzlfanZMTU0zMmdvd05oWWVaV1dMNkVEZUJRalZTZW52LWJKZWVRbXRNdEF6c0dhQzFaLXE0TWQtZ0dHMm83VFE3QjdjVEpyMjVwUmlJbE5ka2ZKQ0tUNXEyUV9Ed083dVBqODRv?oc=5",
+        "date": "2026-12-06T16:43:26+00:00"
+      },
+      "63394dae0973f833f976b7b9148eb78a8a56615838027cc1635011e2eb5ab456": {
+        "id": "63394dae0973f833f976b7b9148eb78a8a56615838027cc1635011e2eb5ab456",
+        "title": "Eli Manning, Adrian Peterson advance in Pro Football Hall of Fame vote. See full list",
+        "source": "USA Today",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaWIzR1F5bmRwd0JmeEdCLTVhNTEwWlNlUEtpS29FZlhuRWNfeTZQSDZ3SjZTZndJc20yZ3lUY19IQmRiOFUzNFp0dlduQ2tEaGhYRHZBVFFTLXNyU3dPeXY2OTRBOExfWGZyTENKNEUzOEFhSXl2ZFdtVkZNVzI5bFBzeE5ZM0p5aEZSWWpFSFBPeDUtZlBSYWJLbXRJeXlib2tXcmp6aU84OEdydUotWlBB?oc=5",
+        "date": "2026-12-08T17:05:00+00:00"
+      },
+      "5a5c027165a6bd55f56581e2edbf9f5b4d8056a7c8af7e4bdb7a2646221b85dd": {
+        "id": "5a5c027165a6bd55f56581e2edbf9f5b4d8056a7c8af7e4bdb7a2646221b85dd",
+        "title": "PFT’s Week 14 2026 NFL power rankings",
+        "source": "NBC Sports",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTm5OTXBZUzBoQ0NBck01UVZrYXVmMGlRLVpMVF9VQ1dSaWV6cVRUaldXT0k2d1NiVk01RkZUMlZmX253aWQ5V0ZqNklaV1JWNDF0bEljeHJHRXRQaEV4M1lOVnJkQUxFVHkzZHpVWUFPZ1VndGZ5RU1ybWhma19RaTNic3pEd1JtdzBYTFFIWUlmMi1hXzFIWE04ZExUSkU?oc=5",
+        "date": "2026-12-08T14:13:25+00:00"
+      },
+      "5948cd04d78b57798c886f275caf627f00af4b86eb92c251722147711cb96c7b": {
+        "id": "5948cd04d78b57798c886f275caf627f00af4b86eb92c251722147711cb96c7b",
+        "title": "NFL Fantasy 2026 Start 'Em, Sit 'Em: Running backs for Week 14",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQYTVGZlIzWHFRWjhORGpPdEpkdUF4TFBLVTkyLXRnMDFsdEpwd19xVHpnZlJJMVhQTlpwSWY0cGVqT2FBa2VXbENfal8zYUxqSTgxb3B3OER1anZhek9lcElSU1J2VnJ3Qk1CWGhWWGtMeHBtTHV3XzJIWjlvc2JBVTNUczZzSm00Yjhv?oc=5",
+        "date": "2026-12-09T17:13:44+00:00"
+      },
+      "25b8ce57788fdcf46adc5cc6d91b206d629b95fd2625ca977a4ee56c755535c8": {
+        "id": "25b8ce57788fdcf46adc5cc6d91b206d629b95fd2625ca977a4ee56c755535c8",
+        "title": "2026-27 NFL Odds: Which Teams Are Favored To Win Their Divisions After Week 13?",
+        "source": "FOX Sports",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE52b3Etd3JrbnNUX3ZzUGo3YkMwTkh2NE9IVEVSNTZRd2I5dDAySnI4bGlnY0V2Yk5Jb1c1SzlTY05EWEV5VkhCYmlMamd4WEhSUFFmbFVKb0t1S2ktRk0xVkdDMllYYi1RSUpRTmNkbk9XQWFpRldUc3M3WkPSAXxBVV95cUxQeWtXUE0weXJyMlBRYk9XcWZobUZ5NkZPbGlvUUtMNTBzSlFPX3RUdkQwRlY4anA1TEd5emV0TEV1SnBRNEt3QnBkSDFKNy0tempGYzJEZXVhdGpsYVBKSFRZVkUtZkFLbHZRVEtBNjQwbkhzUWlfLUdsZWlJ?oc=5",
+        "date": "2026-12-08T15:07:00+00:00"
+      },
+      "24c29c83ffae0b656ec263c947362f00d8e27c19377e4e23b41a200e8a4d5fb0": {
+        "id": "24c29c83ffae0b656ec263c947362f00d8e27c19377e4e23b41a200e8a4d5fb0",
+        "title": "Vikings vs. Patriots: Three must-know storylines for Thursday's Week 14 prime-time game",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSk1JLWtpNk5VTTM4aEJoNGxvLWViczNoRnI5dzNNbXZfWlVKc3YwNDUycVlRanp5MUdJNmg4WlRGVS1fcnN4QnJGZzRtWHdPSkRyQmNqcHFXQk9xSHNyd1FwQzN4dFZYOWRzOFQ5NmhBemxWX1JQMUZSNFNXY1ZjczRiaXlYN1lwNHVYUW9Ra05NR1JVQXV4bU5RS245OVp1bThFVkYteGktNnVfWGZv?oc=5",
+        "date": "2026-12-09T15:34:32+00:00"
+      },
+      "07db254f04515ba55ab12f28040eaf929e604158b838c2784a439560338c7f94": {
+        "id": "07db254f04515ba55ab12f28040eaf929e604158b838c2784a439560338c7f94",
+        "title": "2027 NFL Draft order entering Week 14: First overall pick in Chargers' hands after Titans win",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5MdXpvS3djTTBlRExCV3BodnFxd2FVZGc0MDZaVXRUb1NTRkZpTF9EQm1GNklqdVg2T1pxM05qUm1BU1lQQ01uOWlscXo0Y1BNbDdONFVtODlmUXJFMmRaZUR3emF6cU9UZFJqZUdXVV9kcU9DTlZiQ3Z0ZlUzRUk?oc=5",
+        "date": "2026-12-08T01:06:00+00:00"
+      },
+      "34ac097a733da99066a9e8272325ee1c482ff94172589a8fe2b9eadaecfc5d6d": {
+        "id": "34ac097a733da99066a9e8272325ee1c482ff94172589a8fe2b9eadaecfc5d6d",
+        "title": "NFL QB rankings, Week 14: Brock Purdy retakes throne; Cam Ward hits season high",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1QRGlrTmUwU1l6Z0xra3AxVmRZQkMwOGF3ekZ4VEdnVW0xcFhhSVcxUGROUHltMVozcFotMERPT09XcGVuSUpqOUpZMDdxd2h2Q0l0cmpPQl9McUlRQnBxay15VVNobUQwc0JGWW14c3Z4NFJpM0tlOGlR?oc=5",
+        "date": "2026-12-09T17:23:00+00:00"
+      },
+      "4d6968ad3a18023a9d999f0a8b121da1e9eac40d0de73ea2a7923f144de0fe7b": {
+        "id": "4d6968ad3a18023a9d999f0a8b121da1e9eac40d0de73ea2a7923f144de0fe7b",
+        "title": "2026 NFL season, Week 13: What We Learned from Sunday's games",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcWxvSnJ1MjJJQW8xREo4VWNPLUdpTVlGWUwzQ0FxTV9IR3lWelc5YUpWOW8xNHRaNnVTanAyQWV3TmlSRDQ1U3Y0d1k1UGl0MWNJTHVseDk3OW9CN3NINktoWDhkUFBCRXpwZzRnMzd6MjRMNVpuTGxjREN5R212bkdlZ0tidk15a1ZsUg?oc=5",
+        "date": "2026-12-06T21:43:19+00:00"
+      },
+      "f5573b31625e4f86860e89236360fcb487596e0e715083632f2ad81c652a0c54": {
+        "id": "f5573b31625e4f86860e89236360fcb487596e0e715083632f2ad81c652a0c54",
+        "title": "NFL Week 13 preview: Picks, predictions, schedule, betting odds, fantasy tips",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSHU0WXhEbkUwc296MDMzWU1QUTZSYjZVUERFR0ViQ0dtbXVFMzNpaFJsaWN3TzYyaEc4azFQOVJRdlc1ZFJwb2lBd1ZQdElrd1pNSVFETUVhZWJNbG1fcEstX3dqbHd2Vk50SGFZeDkwMTBDUk1NdVA5dnJBSzhHYk9zWUtaQU1fQ1Rmc1RseUctRnhia1RvN2tLZ0d0Zw?oc=5",
+        "date": "2026-12-04T11:00:00+00:00"
+      },
+      "6eeb678cac7dd013d42fe514c3ebce894ca5ec487c35434e962d3cdf35504ad4": {
+        "id": "6eeb678cac7dd013d42fe514c3ebce894ca5ec487c35434e962d3cdf35504ad4",
+        "title": "PFT’s Week 13 2026 NFL picks",
+        "source": "NBC Sports",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOejFnRjhJYThPS29COExfekxFQ1hPSzMyZHVHMXg2dnF0c2VqZjU5ZmVETGhxNUNoNEUtb1JLZUJwMy1OLS1YWDZJUDN2akZnRk0yU0hxVXJDWWRDSjIxWTlQOFNBN0xoc3JVT21SMDM5NHRuU2xHWnd3bnFzQWctUU1aYVJFSkJpRmhYTkdMMXZhZVU?oc=5",
+        "date": "2026-12-03T18:27:18+00:00"
+      },
+      "93fa61778f26a6efc55e8573b2a0987d6a628dc430ce3b799660f96f48913bd6": {
+        "id": "93fa61778f26a6efc55e8573b2a0987d6a628dc430ce3b799660f96f48913bd6",
+        "title": "2027 Pro Bowl Vote now open",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9kd2lKNG9BS0F2eFN2NWhCLUV3ZDBpTUhfdmF4UzJUYldYdUNuZlJ4TVI3bVVuWkw3WkJlWmI4TDQzeWZhUjI2aTFiYk5HX3o0YTZOLXcwdFpsckhQMnhRNjh3?oc=5",
+        "date": "2026-12-07T15:00:00+00:00"
+      },
+      "6420b214b0e9545867b2376ae3cd7dcb407db3868f2fdfe4966fd86832e93860": {
+        "id": "6420b214b0e9545867b2376ae3cd7dcb407db3868f2fdfe4966fd86832e93860",
+        "title": "Examining AFC playoff picture following 'SNF' in Week 13 | 'NFL GameDay Final'",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUnVieVhEcXVFd0JHMXNTSkFPa2ozSkNQdmpackI3MU1sY3FfMkpaWXRHbF90UU1jUmJKRGdfaDkySzlGR05EbkVNX0JHN1dfNVFUU0RpUzQ3emZ6WjZqYlkzUDlGQW53WVhZcmp2WmQtRFhTQ0R6WDN6SFZZbjF3cUpXN2ZFVnVhUmRLWHhSVEhQOEtIWVBMQTVEaFBFSHZx?oc=5",
+        "date": "2026-12-07T04:31:47+00:00"
+      },
+      "5183ffa1595dd013c7df4d94bcefffb1a44e08b88ab0c049fbec7ad4aeaa7d1b": {
+        "id": "5183ffa1595dd013c7df4d94bcefffb1a44e08b88ab0c049fbec7ad4aeaa7d1b",
+        "title": "NFL Injury Report, Week 14: Latest news, updates for Jahmyr Gibbs, Jayden Daniels, more players for fantasy football",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPa0FiQ2N2c0dLWDdwclIwTDk2NEJFOWlCa1Q1QWI5cnlIcGZuTGFGNkdwWERNSTZ0SWRuZG15MVU2MzFYcVRyTWxKTHFTdXB6SzloRXZQOUhiT0FDbDlnZ0oxSDRZa1BLRjVjaGJ3MGRoNzhMYVoyXzk3SjAwS2EwRlVlM0VPME1DbjQ1YWdHQWVzZ01Fc2x6NVdrR2otZzdscVhtckk1QzRXLUlxLVliN1ZWSHdnZnhxWGFCdE50OFN3OGVUbmo3NUMyUUlONlkzbXhFbHg5Y3VOSkc1V1Y5VHM4aFQyWGpLR09EMF84LWc1eU8yaTkzNTdYVQ?oc=5",
+        "date": "2026-12-09T17:35:09+00:00"
+      },
+      "75f2bb0492ca6f44ab612cf2f792c635d81912a066a7ac7b642ee532384c40f6": {
+        "id": "75f2bb0492ca6f44ab612cf2f792c635d81912a066a7ac7b642ee532384c40f6",
+        "title": "2027 NFL draft Big Board rankings: Mel Kiper's top 25 prospects, best by position",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPclBDbjhoMDF4NlVrQW5DZFdKZXhLSWRsTEg5N0xqV1pfZ1lkQVJGMmxSUFNKeXFTMUgtNnoxcWZWYXh6SUdkLUt4NjRpOUZQc3hYaHJRQU1OXzR3enE3bi1sS3E3MFB4V2g0WUs5WWJZcmstM3RWLUcxNVcwU2o5LVBuZHdiTGNnU3FCdW5ZY09wa1VhdEk0TVhwQ0M4Y1hZMWpuUG9CUEZfaGFo?oc=5",
+        "date": "2026-12-04T11:00:00+00:00"
+      },
+      "aaab96a8438423cc876b5c7802e168c731eb0b69d2b492e85049dda04ee9c5ed": {
+        "id": "aaab96a8438423cc876b5c7802e168c731eb0b69d2b492e85049dda04ee9c5ed",
+        "title": "NFL Fantasy 2026 Start 'Em, Sit 'Em: Tight ends for Week 14",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQ3hIMUk1MUd4ZEpwQWhoUnlmOTdWZEdhWHh5cFZWWVBKS2xxUW5HaFd2dUlnOVB5a3VOZ2ZsNFhfQXBMSUpIYkFWTWlQOEhNdDA0U1REc0tzenR5Q2tteWZGc2s4VmxGTWg5elN3aFV5UTc1Qm13eER1emdTRUNVUUdyVHlPa1E?oc=5",
+        "date": "2026-12-09T17:13:49+00:00"
+      },
+      "d66ff3d61786a7e51adc123e1c3f5c09e6fee607f5f5436370b7beef28afb9c5": {
+        "id": "d66ff3d61786a7e51adc123e1c3f5c09e6fee607f5f5436370b7beef28afb9c5",
+        "title": "NFL Fantasy Football Week 14 2026 Start ‘Em Sit ‘Em: Quarterback",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOVE0VDA4SWlkbUlldENnWjNaNmxmZUN0UlNuVVQyR204dTlZTmhaTmtReGtlWVJjVmxoLTdodFFDSGJlR1Z0Nm1YTnE3S3VkMlF2ZkhtaXlIaHB1V19NcWppT01xSHpNTFlNbFc4c29Demc2a0VVREY3SHlQdmFBUkJQN1VxN2EtUW9pMENB?oc=5",
+        "date": "2026-12-09T14:43:45+00:00"
+      },
+      "67e52e072c1924b3acccc856f5884f02809341bd894f84c01fe0589cb58cb869": {
+        "id": "67e52e072c1924b3acccc856f5884f02809341bd894f84c01fe0589cb58cb869",
+        "title": "2026-27 NFL Odds Week 14: Lines, Spreads, Results For All 15 Games",
+        "source": "FOX Sports",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMUxrZm5EZl85bzJRQ1hUMlFzdk8yMzB4Y3kzVUhtX2QweF8zWnJzT3pmdndWVGVUcm1NZHNHcHBiZ2JucFBqRFpWR0RsSFhXaXVRSUFZODkybFNJSmtzSmFGRGpkTmxhUGN1YzdwMHMyNks2b09Bb1QzTGhMaXg2TXhKYzVhTklQQW55U2dONTJPTXM2akR4UHozNENKd9IBngFBVV95cUxNSjlxa05GQldDQ2otbXliN29UenBGb3RoYm91LXpxMXpwNHFGeHc5QWthYnlxdmFPcldHYVNZRjFiQ1BGNHNFbEc2YXNnY2tFQTZhSGVmd2dTRXZZY0dQMzJsOU5fWVpMR3AxbEFDOUNhYWdFQzNoZXpkMll2dFplb1dIUU5YOF9lblE5RFZTWHZjc05qQ080X3FuTndWZw?oc=5",
+        "date": "2026-12-09T18:39:00+00:00"
+      },
+      "600a5ab58ecc85b84a44ad0ad97ba0f126efaf11cf12ef390d3e8a0063d18a15": {
+        "id": "600a5ab58ecc85b84a44ad0ad97ba0f126efaf11cf12ef390d3e8a0063d18a15",
+        "title": "2027 NFL Draft: Top 50 Prospects After College Football Regular Season",
+        "source": "Sports Illustrated",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOU93S3F2bVBuVnpTOXVrMVUyX3BBWnVIb1RWM3FnM2NqbVAyVmY5dGEyb0ZmM2psQWZSQlN0OXRRdF8zZF83Uk9mNFd3UVhsY0tfMzhuNE5XcHFfcC1ab0k2eW9wamxPU3Q0bTh4OVNqaU5pbUVJblpiT1lyYllxYUgtUEZZQUJkd1Fham5BNUhjNk5OUXdJ?oc=5",
+        "date": "2026-12-08T11:00:00+00:00"
+      },
+      "256b95d8aab310aa6612176a91e6f627bb00967c7efebb5eb4f492c74f826dda": {
+        "id": "256b95d8aab310aa6612176a91e6f627bb00967c7efebb5eb4f492c74f826dda",
+        "title": "NFL Power Rankings: Stacking 32 teams for Week 14, plus final stretch X factors",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUGItZ092c0lWdzh3bTUwMW8wMkJsU1F3LXZOQWxzTlBHVmxfY2NuMnFZeTVVbmhxV3d0VE9ONGxMdS02Vjd1YmlzdU9yQWtlN2xSbFN0MW1aNU9NVXdkTzRaSTZjQ2JHX1o1S3hjeG9EM2lKYWxReEtEYUN1MncyUG9VRjc1Z1R1ME5PWjkyTlN6T0ZjZXg4Slhnaw?oc=5",
+        "date": "2026-12-08T11:20:00+00:00"
+      },
+      "86f307a7d7e44d5dd58633a361f4fe2bacd0eef81618e660d95e8e7091de2e13": {
+        "id": "86f307a7d7e44d5dd58633a361f4fe2bacd0eef81618e660d95e8e7091de2e13",
+        "title": "Emergency fantasy football waiver-wire targets for NFL Week 13",
+        "source": "PFF",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ucHluV0I5bkFtd21xXzVSZzhOYUdRMG9RVkNPWGNINzNMZ2V2dFplYWNkdERJQXktQkZ5V2ZMcUYzQnFXcmh3VHJxTENvelp1TVBmcXM0R0hVbEl4c3kwanh6VnBWa1VrcHB2UkM1R3NVNmFNYS1STw?oc=5",
+        "date": "2026-12-06T14:14:21+00:00"
+      },
+      "5a77e3a5a4169aa38d7f72df33c5509a95f86275b1b860d21bb7ea9b1f8988c3": {
+        "id": "5a77e3a5a4169aa38d7f72df33c5509a95f86275b1b860d21bb7ea9b1f8988c3",
+        "title": "Eli Manning, Ben Roethlisberger and Rob Gronkowski advance in Pro Football Hall of Fame voting",
+        "source": "NBC News",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOeVE4V1dLNE5jbjN3VTRkVHowY1VSNVIwZ1R1UXZTT1BlMzctR0FkLVVjZEdWWG1YRThaRmRhakhYTE8wdjQxQ1FpNVJfUHAtdzZ3Y0JsU2tqRnVvRWxtNVM2MzZZSUVfXy1rVnhxZkpvX2U4WUpmT3FtQ0tiZ192RmJPaTdxbHZBWTAtTzF4V05iOWg3WUNFVkY1bWcxejRSVWozcUtGZXFCU2QtLUxZ?oc=5",
+        "date": "2026-12-08T23:36:03+00:00"
+      },
+      "db3860b6fb409cb0483b7ae1e03b342d89248f054ab1b3af4994296d79225fdd": {
+        "id": "db3860b6fb409cb0483b7ae1e03b342d89248f054ab1b3af4994296d79225fdd",
+        "title": "The legend of Chuba Hubbard: Early mornings, late nights and an air mattress -- just in case",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQT2RrcWU1a3ZlT0xqNk9kLXV3YnJ0YzdYbElianZoZEdGbDRaWE1pam41d1V5clhrTDB5a1AtWmh4RUowOFhnYzAwcFFIMDgxTGZKNEItVFRoeGdDU1lkU1hmMHFMQ0JBaGoySThzUHhxOXFxbmVvYkxPWnlxWlhKQXljUVFZWV9NX2dJdVJhSGNJVVhpTXc3Z185SDNfUzZyNnYwV3FXeDFCY253V3ctNC1B?oc=5",
+        "date": "2026-12-09T11:01:06+00:00"
+      },
+      "39c0e38f9cadb7bce55736da684b737fd7ccb8aa6a7fd79e671c1a4257543ad1": {
+        "id": "39c0e38f9cadb7bce55736da684b737fd7ccb8aa6a7fd79e671c1a4257543ad1",
+        "title": "Fantasy Football Man, Zone Coverage Report: NFL Week 14",
+        "source": "PFF",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0zTHBESExXdFhmaUdONm1tYURkR2xFVXVwSDljdUQ2ZnpmNTJCN3lxeFpORzVHVjd2dzlIaXBaNDdSSlNQVmtDYXZCbXA0TVZ6QW1FWkhZTUVnNVY5VjRvV21xSzhKazdyamdrVjZIaw?oc=5",
+        "date": "2026-12-09T10:45:00+00:00"
+      },
+      "bb42705b0f35726b235eaaa84f5ad78adedeb02fb51c112d68fbdba807dac9b0": {
+        "id": "bb42705b0f35726b235eaaa84f5ad78adedeb02fb51c112d68fbdba807dac9b0",
+        "title": "Fantasy playbook: Week 13's lineup locks and projected scores for each game",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZm4tSlJlbXpnNVJsbkNLeDQ3YXVYODZBYmVnRUtPVVBGQUlCaVZxemFVUFM1WURvdEVDTW42eGRFSEJINEVBT3J4Q0ktMnlDZ1BZV1E3Rm5NQk15UDB6eUx1elVuR2tYenlsdTBIU3otS3dHaWhXOUdwSEhDVUl4SjJEWW9pUmwtTTR6YkVCaDZKLUVIQXRZQjA5UjRoM2o1V1hObGtGcmlhWjdub2oybnRLaFc?oc=5",
+        "date": "2026-12-04T22:52:00+00:00"
+      },
+      "c244087c091f5e7c3079bbed30584016f16ba53e2fae9dac1835c3640fb7b9e5": {
+        "id": "c244087c091f5e7c3079bbed30584016f16ba53e2fae9dac1835c3640fb7b9e5",
+        "title": "NFL Thursday Night Football preview: Rams are getting hot, but face another tough game vs. Chiefs",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNVRTTVhXNmNpeWhGS3JvVnlCQndEd0l2YUxWVmw2REI2NXAtZWY2Y3VjZnlyMEREeXQ4bXl5UHAza0dIOGx2TmxyZlZkX01ENVd0TmVVcXBWZi14NG1IbWZzTGlyT3hVTF9VMjRiZi0zdDExZkpXbVJJNWMyQ0ZJWko4SG5DMVE3dW55WWc5dS0zU0FTQmtvZ3NodnVkdUZ6TlRobGM2S0RYb29CMkRDY1lxdkR3QUpCalFmZlpwRVl2UFAtU0NOUzVjSnhoeVl3X0VTbkNNSjNVSWg5elpR?oc=5",
+        "date": "2026-12-03T14:10:42+00:00"
+      },
+      "ac8ce0d7c0a93a3e8e1a224637debdd882fa6a9b24da13755974f06ba91a55da": {
+        "id": "ac8ce0d7c0a93a3e8e1a224637debdd882fa6a9b24da13755974f06ba91a55da",
+        "title": "NFL DFS, Week 13: Top daily Fantasy picks, lineups, advice for the Sunday main slate",
+        "source": "CBS Sports",
+        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUVpMcV9teVFOYVpGV0VGU3BBaUF2STBONWlqVlZVYjlTN0dyNnp4d0R5V0dld0ZaV3o5OFRvUDhxM3lEWlRrbzhzcl9xT3gwN2tfa2xVWHF0SkU5azRWWWM0bzVsTkZ2RnJROHpXVElSWDZRTWYzcXY4aGdMSEp2cWhHaWRST3NjSjJ4M2NVQTdILWhJUWNwYlFKUWhDeGdIVDBUa3FaNlltTzJ6aGFJclNLWnE1QVpwUHJOc25ZRWxTdmxWZTc1RENWZ3hGUUlCOUZrdTZxVGhBN0Zj?oc=5",
+        "date": "2026-12-06T12:26:55+00:00"
+      },
+      "ba299fd229e1581987d937ed7a21d81ad8383e599dd0a43099b7215691fa1746": {
+        "id": "ba299fd229e1581987d937ed7a21d81ad8383e599dd0a43099b7215691fa1746",
+        "title": "2026-27 NFL Odds Week 13: Lines, Spreads, Results For All 14 Games",
+        "source": "FOX Sports",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaV84TUxKMzBXZ3ZjR3AyTWVveHdEUnJ5bEJ1YUtrTHBzbFphdGJJU2I2T3dPYmVjM3lLYkppT0JvaGEyTldock1rbFZPSUtSdkszQ1c3ZGtsLUpqMXpUU2pUNzU2Z0E3bXNWT2h4N3piTFBLdkdKRGw0RVE5SklPWEt6djNlN1pUTWtIa3F6SUNMTVE2akxKTnpB0gGaAUFVX3lxTE14QXg0LWxZOElUSUV5eGpyT01ydHcxT1RaVl9aQUEwMjdqeS1sZFhQUXpucUtiWU1xay1PSkt6RHFKRUtpbWZ4VU1KZDYtTXl1N3pMYUZoalA1UHp5VUY2bHFzalF4UFhfa3dYY0ZGS1VGcHJQVDl6TUpDbXJKSzMyd0JpOWx2ek52SHg1bUlFX0VVOExZMWRpOFE?oc=5",
+        "date": "2026-12-07T03:21:00+00:00"
+      },
+      "2800bef6fb9d17393f839aff0aca9cd6a78cbf4545b8d02acc60b6617b10f987": {
+        "id": "2800bef6fb9d17393f839aff0aca9cd6a78cbf4545b8d02acc60b6617b10f987",
+        "title": "Who plays Thursday Night Football tonight? Chiefs vs. Rams time, how to watch, stream",
+        "source": "Democrat and Chronicle",
+        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZmRmMTFzcDhDOURBUTYtV2Q3WnRBdG8xRVh1c0JKV1phR1hfaFlheWtOYnBXdGljcXhtYVNQRl96cURhdldPY3NsZ21YaS1TdkR4Wm5NcVhhelJsMmcxQmwyXzJST0ZDdld4TlBsbFFqay1mbWFyN2YxTGhZNlh3Ukx6eU1sUXpxSW1rYWpoa2ZRQzdXLWNLUkJINjJVdDI1TXRzZEp2SG9wa1VKWkdIREs4TEY2TVo3LVJqelZYblNNT3pFWUJmOUlHaFZzQnhGNkJ1Qk9xSEg0U0NGTnhubnRR?oc=5",
+        "date": "2026-12-03T16:48:00+00:00"
+      },
+      "58998cc99f8cff997e2cc9b88c7d05773d4a2d71905491fc60193510072afb27": {
+        "id": "58998cc99f8cff997e2cc9b88c7d05773d4a2d71905491fc60193510072afb27",
+        "title": "Eli Manning, Rob Gronkowski, More Advance in Pro Football Hall of Fame Class of 2027 Voting",
+        "source": "Bleacher Report",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQbEptM0pRRE5mY0dKMmcwNUNNRGk3TzZGY3BoUUJKcE9zVTJMd0h0VU0zeHJ3V0xJUERNWkh4NEd0NlJ1Q21USkwteHBPaHR3bDB2ZU9lRVYyRFduWGZGWFAteFd5anZiWFFTZXNuWDFRNTlHeWZPaXg0VUJ6YkVqTW50eVVLMmkyZ2JLbVVGeUlZUUYwWTF5b3c3S1dxVExZaFFpY0hQeVRLYk5Rdms1MjB6X3MzQzN6SWZfTV9VcVkzQ0E?oc=5",
+        "date": "2026-12-08T18:25:04+00:00"
+      },
+      "540bc745b4c8e24fbfb0ee789ac4927211b75628c19f9d13d03976e0f83e9a58": {
+        "id": "540bc745b4c8e24fbfb0ee789ac4927211b75628c19f9d13d03976e0f83e9a58",
+        "title": "The 5 (non-Tommy DeVito) Patriots players helping keep the team's playoff hopes alive",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQb3ZtWnd0bGNLTXRrXzBNOGpUcm10akFkbFJhTHk2NzIyYUwwX0JvM3JDTC1TUGJNTzFqTlVkUFZ6SlBuTkNtM0p5NExCWGcyeDBQUExuSHFBenprNTZaM2R4N2JDazNWN3VNbXBfU3o5RDdUNmVFbUlCNU9lak5RMmtvSmRhdjB1V2pnZFhNOTZQMUE2YVpOcVQ3V3ozaUtaeG9aU2tmNDBCVU1f?oc=5",
+        "date": "2026-12-09T11:46:05+00:00"
+      },
+      "7c54121c4d31b5163a6a1294c7a2143c2fbab744f725b0ee88fe03d1cdc10c35": {
+        "id": "7c54121c4d31b5163a6a1294c7a2143c2fbab744f725b0ee88fe03d1cdc10c35",
+        "title": "Tommy DeVito, Patriots look to channel 'Rocky' as home underdogs against Vikings",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdXpCNnU3YVI4S0xDNHFnTzBBc2lyNG1UN1NPMGcyQnVKdDZaa29iVld5d1pzRUNfbjdDNXB2eG9YSWN6MWNkVjFSd2xkamczUG5DV0t1WHpXbjZvY2l6cUt4WVNlTE1ibXdBU0RfMVd1d3NwWnh0ZldOMDd6azlmR0RKenctdlFKdVI2aThCU081b2M?oc=5",
+        "date": "2026-12-09T14:30:52+00:00"
+      },
+      "656142b2f12bb1247bfde95368d80a4d409f69588d51a4475218493b812189d0": {
+        "id": "656142b2f12bb1247bfde95368d80a4d409f69588d51a4475218493b812189d0",
+        "title": "Mike Ditka, legendary NFL player and coach, dies at 86",
+        "source": "ABC News - Breaking News, Latest News and Videos",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUHg0MWt2VzFTOVh5Nm1iSTNOVVJLeXRtU2lGbmVSMmxYa0RKdVpOQjc1M3l3Sy11WEI0am13TUVGRlo3UEVJLTVjOEI0LThKRnFqcVVrTVBTU2JJR2Z0dXVDVGJZbnJJQXA5clZSeVo2SHJva1VrUEptb0FwUEc4bGRrRF9WNDZyaERGZEwwOWxnbWR4QU1vbHd0TEfSAaIBQVVfeXFMTUZqMmZ0eVprU2JnbTQ3V2xjRHI5WjlTNUY2QjgtWC11MDFHNE4wS21lRmo3YWFDSFhHakl6SUU1cUdhT3NnSmw1b1U5d0kxdkFBcjJyOWMxUDk2VU9wVTd4YWJLNi13d0UxSU5HbG1FLW5qWnhCcEpoYVkzVTVVTHlCRjRWWW10SEo3NjVMUWp6amxNQWxWakRsVjFKVFZJVVVB?oc=5",
+        "date": "2026-12-06T13:09:42+00:00"
+      },
+      "76fa7af4c206dd63147b69411ebb984c07ca542defeb0d37b94c5dec82faef96": {
+        "id": "76fa7af4c206dd63147b69411ebb984c07ca542defeb0d37b94c5dec82faef96",
+        "title": "Sources: Missouri quarterback Austin Simmons, 21, declares for NFL draft",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTUlZMTZZN2hjblBhUmI2Y0FyR0x0TmpuMklnSjJCMTBNNkZCb3RaMFd3Wl9rVHR6TVNiXy1hMU93Y2xkVDVxN05BMjYtbURLZFFGQl8yUmpDWGl2STR2c2t1RWl1Z0JRUFhXV3psVmxwY3ltbDhuSE9BZlJuaWl0RXVGdGE0TWFoS2l0bF9lZF9QQXlQYk1hX0xxdWpfcVF1Uk9vTlF3?oc=5",
+        "date": "2026-12-07T22:35:00+00:00"
+      },
+      "221596d9cc8a874848428697b667153f0181c0d00738cf572c95147eeb9d70f8": {
+        "id": "221596d9cc8a874848428697b667153f0181c0d00738cf572c95147eeb9d70f8",
+        "title": "2027 NFL Draft tracker: List of college football players declaring early",
+        "source": "247Sports",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQeE45azhCSFhiZmk0ZUR0LVo4UXE0dkFWdExrbmZnOWFiQmhwMW02MGtTYnk5dElQbmVPWnZtWjZ0LVhkc3FwNjBCaGstR2JYOGtCQzdkNjQ2M2UxeEJjbzRaUVJEb2psNWRZZklBNnptdy00Y0g3RkV2aG1EakZISWR6M2pOeEZqS000aTB1MDF2QQ?oc=5",
+        "date": "2026-12-08T12:46:00+00:00"
+      },
+      "1d9fc83719dbd7b63582da6fab657211576bf9ad18323637240f7cbfc334debd": {
+        "id": "1d9fc83719dbd7b63582da6fab657211576bf9ad18323637240f7cbfc334debd",
+        "title": "'The NFL Report' debates which 2027 finalists are locks for the HOF",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYjhkSTdSaGItVkRDTWt4SERyTTYzWU5hV0ZoNzVHaTd1eUJERURiVE5sM05rVFVOU3NCMENOT3BMdEN2bnJ5V0FyS3dyTmxDcHBjMndLWFptdzVrdUFJTjE0NzN3LU84Y3E3NGd0Vmk0TUFZY3B0eEVyTi1KX1h0Nno5VS1uekg5T3NCcFE3LVZHY3dUNjRr?oc=5",
+        "date": "2026-12-09T00:55:58+00:00"
+      },
+      "c1b78cf2c70ac5ef732e86f284b324fc57dd0a59607698f58b3bdd0821cd8e93": {
+        "id": "c1b78cf2c70ac5ef732e86f284b324fc57dd0a59607698f58b3bdd0821cd8e93",
+        "title": "Thursday Night Football predictions, picks, odds for Rams vs Chiefs",
+        "source": "azcentral.com and The Arizona Republic",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMXV2UloxejRyel9TQ0hZWS1sUVZOSGhWUkl6Y2dCNmU5ZXNmTTk5NDFtTU9Oa2phNDd2VlJtOGI0TjZzM3hCWVM3akQ2cXBXSHEwSE84OU9sTFRGV1d4YWxkSzZRY1V3bGNPYWptVFhvMXhicTk4ZDg3ME1DQ2hDOURSZTNPM1AtVVZISnhvWTBzV0QwSlg4cGtPQWh2M09sQ0c2S2ZrNml2Zm9GSUdfdUNzWFhBUlBxdUxiWGFLdmNyLTZZVERuQVVTNFc?oc=5",
+        "date": "2026-12-03T12:33:00+00:00"
+      },
+      "e1365cf877c664e6f419faa24432319141f8e6d9fcf5b8034f1f34131bb199d7": {
+        "id": "e1365cf877c664e6f419faa24432319141f8e6d9fcf5b8034f1f34131bb199d7",
+        "title": "QB Austin Simmons reportedly leaving Mizzou, declaring for NFL Draft",
+        "source": "Columbia Missourian",
+        "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPQ3NOY0twS0d1QU1rUGIxY3llemxFaTREUmphbWRJck5YeE9JV180UTVka29XelpJM05rNTk0cmM0YjVhWHk5RDVvZXBpbEZLdkZMZTA3UXBzYlZrX3N1MHlRWUd6VHRiOGgzUHVDeEJCSEo1c0tZczRzb0E2SGFWcVZGOE1DX29OUC11VTFmdThVVzEwNzNGNTRwV3hDU202dXJibzB2a2RVS1AtRE93YVlVWEY3QnZnb0FwTHNYaE1ncC1Xb0hJLTJCcHpoQTZGRmJaTGpwdkNpNTg4NUZTUGZqbTI1YmJTOGVNM1FmaEJ6QXhIZHdEcEFHX0w1MmxSOWs2dGFR?oc=5",
+        "date": "2026-12-07T21:56:00+00:00"
+      },
+      "0e230b5aebfc5e90fe640d11aea18179ec75f82c0291fdec88e739b6bd88f491": {
+        "id": "0e230b5aebfc5e90fe640d11aea18179ec75f82c0291fdec88e739b6bd88f491",
+        "title": "NFL Week 13 Recap: Immediate fantasy football takeaways from Sunday's games",
+        "source": "PFF",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSG5iWHlqZ2NtSFRtNjQwcFo1Y2JFUVlZRUpnRkJqdFZkS00xQ0RqWWZBaEpXeXF6OUZibUJjUUFYNlJaMVd0MDUzUFRPR1VibWFpc1dabkE0cUJTMVZuWVBkWUR3M3R2UHBHNVFjalJKZ3ZPZmd6T2g5Q0UzS1VwQ2ZNemRiRHVwNzdXNGxPam9ybHl0cENWZVJIbVFMUGs?oc=5",
+        "date": "2026-12-06T21:29:04+00:00"
+      },
+      "c5e96eb10525c9e4d88d81b8cff40533f65f89cbc06607ad054812975d28edc1": {
+        "id": "c5e96eb10525c9e4d88d81b8cff40533f65f89cbc06607ad054812975d28edc1",
+        "title": "NFL Pro Bowl QB says Eagles’ Joe Milton is the ‘greatest football talent’ he’s ever seen",
+        "source": "NJ.com",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxON3ZNaW05Q182RnpkSzVLXzNzbElIOE03Qm13NktHN1hURi1SRjlJdkFiS1YtTW96dXJjVnN1WUFzV0prRnhJU0RCYUNPQThTaG9RYVBCNkJHN0NVb3p2X0QtVkNlMzBIempTV0g4R1FQWmFNQ3ZZdlhzYnNzb3FOUjUtNXBkRTBFNEE2SElOcVE0eDZibGtCSi1yRHlpRUVvdkR6enFDN1dDd2FHTmVJbEo2SVlkeVlXVEFmZEc2Y0Y?oc=5",
+        "date": "2026-12-05T11:00:00+00:00"
+      },
+      "58f45cbf40ce78286904f8c76412989b19c6154504358693c5e028fc84c15d74": {
+        "id": "58f45cbf40ce78286904f8c76412989b19c6154504358693c5e028fc84c15d74",
+        "title": "Steve Smith among final 25 in voting for Pro Football Hall of Fame Class of 2027",
+        "source": "Carolina Panthers",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVEhocWR4MElCM0RPOFRaYzlDNVVBN0VMNGVUbzZPamM2cWNrN0p0Z3BIelZNSEZpNmlIalQ3Tk1UdS11eEVHZEtnejhaQW1zdUhvRjRKZnhZQ0J6dWlINmQxQnE0U2Jqd05SZWc4VjRuem9GZHl6eXVVX3ppdEg0c0RIbWJjMHlOOWg5ckJBcTNiZ0xyUUpaZ0JBQUJRdnd6dVN3ZjdIRnZ1cXhiX1ZJ?oc=5",
+        "date": "2026-12-08T18:42:19+00:00"
+      },
+      "116935fc7ee3e28cffc51c76414868f66f5785cf91540bb03624fbbf83e29de6": {
+        "id": "116935fc7ee3e28cffc51c76414868f66f5785cf91540bb03624fbbf83e29de6",
+        "title": "Which top Mizzou players could enter the 2027 NFL Draft?",
+        "source": "Sports Illustrated",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMk9UdTBCM2t1RDFuZ3haNDI5aXNUaGExVEhaOTNsQzQtSTVEQnZOLVhydmtYR19GdVpUbl9IYl8yYzR3bzlHZDFlU01ySDN2RTlHTTdqYzlMSGhEdkIwTVZFVDhwanhuMGxmOGpra1lCZ1Z0NWtuSHhCaDc3U2FPek5ObktRSTNHV2ZxS1Q5RDFIZWl0b2FqV19aVEhmNzhEWGc?oc=5",
+        "date": "2026-12-04T12:00:01+00:00"
+      },
+      "26b5fee34108a7b4a644349cb1552c12aa7962508dadfb885ba6a16ed1495028": {
+        "id": "26b5fee34108a7b4a644349cb1552c12aa7962508dadfb885ba6a16ed1495028",
+        "title": "NFL Week 13 Recap: Immediate fantasy football takeaways from Chiefs-Rams",
+        "source": "PFF",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTEN3VFNtRjQ5VXJjOTZhNHVCN0taZXJBaVFQQ0hqMTEzWXYtdUszSjdrMzVkZmJ3NDJfdVZqS0VBSEV5eW9qczlnVDRmZ3hFV2Fxb0xwYlRCbEVpMm1zejNuOGVWWlVBa0JoTlI2c0hEb0lOWk5KTmYzaE11Zm54MDk5T1ZOb01ncVRod2dMaGRfM05FTndCMnl0ZEM?oc=5",
+        "date": "2026-12-04T04:04:00+00:00"
+      },
+      "fe6ba34e4e1ccb50265418769223f37184154ecd96a6513a41643957294f7103": {
+        "id": "fe6ba34e4e1ccb50265418769223f37184154ecd96a6513a41643957294f7103",
+        "title": "Maxie Baughan is once again a semifinalist for the Pro Football Hall of Fame",
+        "source": "Philadelphia Eagles",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZHlXR1h6cHRCZzBjaEN0b09RMWtGNkxMb09CY1U4bUNMam1CVlJXY2lWRmhGQjFVVnQtRndDUVA3ZldWTURScUsyUmRlaDJpMU9pbmU3eHRCdWhZUzQ2S2lpcVk3MGlyV013d1ZKUGUxTGhVSHFyUUpjdTJHdjRQc2hoZlNxSlIxOUx4MThrWlk3eVhsVmt4c0xVd09kSHVwOWlORFUydnE4QklJVi03MEpLTS1pekU?oc=5",
+        "date": "2026-12-09T16:33:10+00:00"
+      },
+      "1c510806b02e99955f34334c00abece6d1178e507b61b33c613b1b7bb17a617f": {
+        "id": "1c510806b02e99955f34334c00abece6d1178e507b61b33c613b1b7bb17a617f",
+        "title": "Premier Flag, NFL-backed flag football league, to make debut in Chicago with new stadium",
+        "source": "CBS News",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTDZJQVFxaElnQzMyWUJXZ25kUXhkX0lXNmQtSGZOZmI3MzFwa180T1lvLXFXNjVaRW96VlAzMWxrTDZJamdnOGM1M3dVeUlQRVVYMy1OdWxoN3hfWnJ5SE9LcXFrMXlBNzYwaVI3MGJIbzZLYlRjbm04OF9jWnhKcS04UWtPQXJiV2E4Q1FUY1JHNUpvZTZ1alBPOXV5Ym5LOTdrWFRHOXJXZw?oc=5",
+        "date": "2026-12-08T22:19:00+00:00"
+      },
+      "d0c77c338fbb93cf006239aa5ae72f19f1c117fe64b419017167ed17c118c34f": {
+        "id": "d0c77c338fbb93cf006239aa5ae72f19f1c117fe64b419017167ed17c118c34f",
+        "title": "The NFL really needs to put a chip in the football after Bills’ 4th down fiasco",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSDMtaTV2S1d5RDlSZFZPeVVMbl9sa0FCM3hUdDgzZG1aa2JQMjQydHNMcWJfVE1SU0ZMX1VKc0lDcGpwU09EQ2UtRnRTVmRWYUFpQTZYV0NhcGlpS2xoOGVGYmdlMWp5VXJtWVFiTlFVRGVFdjJVSEotaG11eHR1alRlSXk?oc=5",
+        "date": "2026-12-07T01:40:01+00:00"
+      },
+      "a3e9d160ff8d8919f221d6c731961fc1567c539636cf9b280a98b38a99a8dfd9": {
+        "id": "a3e9d160ff8d8919f221d6c731961fc1567c539636cf9b280a98b38a99a8dfd9",
+        "title": "Farewell, snow games: Why the NFL is falling out of love with outdoor football",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTXFjOTZGMWg4SUNkN1dNQXVfa0tsczcwVEItZF9Eb1RfN3VkX2t3SUZQX1RhdXE1anVCWVZqS085NW1BRmlaOF83UTVZSmYtNnhIMjFrMXdIdnVQUnpfajBLNGdhd0V4VGpVSXlkc0N0cVdOOWgtbWc0YUtGWmxUdWJpVGt2MXF2aXFDVE5KWlVIMmdCa1NYbk4zTEVWSVZZV05rUzZDYV9WVHY0VTVIMmlDVWpyVHZkd1ZjSl8yMV8yTWlXcWZR?oc=5",
+        "date": "2026-12-09T20:14:21+00:00"
+      },
+      "35cbfe39859df1cdccf5eba94c33407cbcc67610b790b8f2054e362f91019570": {
+        "id": "35cbfe39859df1cdccf5eba94c33407cbcc67610b790b8f2054e362f91019570",
+        "title": "2027 NFL Draft: Will CJ Carr and Drew Mestemaker declare? 8 decisions to watch",
+        "source": "The New York Times",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWjVmLVE2YTBfb3lzYWdrNXQxYnVlM0lFZjZrR3B0RHNJZnBoSGlqZ2Fpei1VVnFLU0NyVkxLbGtBMXBWN2tYMUlpcWk0cWlmRTVPdXEzRGdaYzM0Q19oMkIyOUZ1b1FZekJ1VjZEYjJabGxYSVM3ZmU2TVBhRFhabGFwd2ptRVo4bG9GZ19veWZidWR3VTJHX0NHWW1tN2tUMnc?oc=5",
+        "date": "2026-12-09T12:08:30+00:00"
+      },
+      "9e3ebd6243a7c47220ef14bf65537c3ce04fc0f2eb1add4d6407cffbac3bb20b": {
+        "id": "9e3ebd6243a7c47220ef14bf65537c3ce04fc0f2eb1add4d6407cffbac3bb20b",
+        "title": "NFL postseason probabilities: How Week 14 can impact AFC, NFC playoff pictures",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPN2FzY0lzcnJQTFFpb1RGa001RW9CXzI3STlqcE1Va3BJekVhWEh3ZnNCNEZCdmlBZ0p6Y2kyQmNJQzduckQzZV9SWXhsWnpHVGpCckxlRGtIRDRidG1LUk0ta0NhMEtkbHVqV3g0RTN4SGNoZFN6RS1YWHVOaFl6RmdaRFFlYTdMUWVmU3J4c1B3WjhxRUNqTlpPYWxpVmdNYmc?oc=5",
+        "date": "2026-12-08T20:45:03+00:00"
+      },
+      "2dee41fd34ac7e3608fdbc09454ae641324267dd4c66b781bcad336ae7841d66": {
+        "id": "2dee41fd34ac7e3608fdbc09454ae641324267dd4c66b781bcad336ae7841d66",
+        "title": "2026 NFL Defense Rankings: Team Pass and Rush Stats",
+        "source": "FOX Sports",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSnJOQ24tSTQ4UTlMNHI5V3ZVN1BtQzFYSUgyNjQ2Z2Zkdm5QVDVtaXBoLWJXZXFXVndKTVB3MlhiSkFhb2dTMXZhbHZNTnp1WFF6akZ2R3huN296dTJUSWdVckdfVEhVUWIzM1NpWXBaTEFLTjQ1TVphUHNjcHBzZmxMWGFYcUlIVlRYUQ?oc=5",
+        "date": "2026-12-07T07:20:00+00:00"
+      },
+      "048ba263037b2798e1b25cef5e7fe6df55733b48802ce02c36fbf85b52883037": {
+        "id": "048ba263037b2798e1b25cef5e7fe6df55733b48802ce02c36fbf85b52883037",
+        "title": "NFL spread, straight-up picks: Bears, Jaguars, Lions top Week 14 confidence rankings",
+        "source": "The New York Times",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRzBrR3VUMmQtaGhaREQ2S0lQWnpIWFBORmM0RmdLU0JxTmNNNFhPYW53ZFpDeWtRR19FX2gwT3h6WUNqVldMd0N1QjZOVEw0d05kTXJ5N201cS1HdXNFTlZ0RWJqRHdqZkg5UFZQQjYxVGVuVk1ra2JtMUZGUXQxbU1pNk9JZkhKMVJEcDVsTGxlV1F3czdwUjI3cnhhU05zTkFDckcwM21QREtZVWg0QnVjSlc3TUd4N2Jyag?oc=5",
+        "date": "2026-12-09T23:34:48+00:00"
+      },
+      "9fbc9e26325e62ce7ca40aee58540eac35389afa1764091da04cc61f046a3540": {
+        "id": "9fbc9e26325e62ce7ca40aee58540eac35389afa1764091da04cc61f046a3540",
+        "title": "Minnesota Vikings vs. New England Patriots Week 14 TNF Preview | NFL Daily",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQcHFpNHJtcjI0eDJhTGQ1dnJHeGo3dlE1a05YcTNpdDFSSXNmQlpRbFBxR1h2QmZ6Y0loc1VlWVYtQ3ZQa2JDVjYzclNpVmRDOTR4LU1peU5SX3lnTjE1MlpiR2F0Mm1HRTlfb18zQXJQRnpJeG9GS2xrc0xGbDdnVldR?oc=5",
+        "date": "2026-12-09T19:28:23+00:00"
+      },
+      "e212de35e4897a1db6d46b16080eb0d5b8c86201c1ec0c2a9910d45af98c874b": {
+        "id": "e212de35e4897a1db6d46b16080eb0d5b8c86201c1ec0c2a9910d45af98c874b",
+        "title": "Bill Belichick Generating NFL Interest",
+        "source": "ProFootballRumors.com",
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZ3JrOGwzVDZDZURnRE9XRGRkT2lNdzAzOXg0YVEyMmNZOG5hYWZNYmtjSlB1TWh4SHFYcHl0aGZsODBQcHlFSmhndzFNb3NSTEV1RFMzb3JsOHJRZXRNNEpHTDRTb2tyX2RTUDFQdWc3Y0N0Q0duc0xmYzVVX1d6VVNVTTFuWHc?oc=5",
+        "date": "2026-12-06T05:46:00+00:00"
+      },
+      "3d40e0e832e1e183ee07a1d0eb1b99344948eb41adf18af3e8e84a93a7a36213": {
+        "id": "3d40e0e832e1e183ee07a1d0eb1b99344948eb41adf18af3e8e84a93a7a36213",
+        "title": "NFL Week 13 Recap: Immediate fantasy football takeaways from Cowboys-Seahawks",
+        "source": "PFF",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLUFiamJhZFNGckNVdElvLUlEakFpZmtnWmNVbFoxemlPQmljSUFfNXNDTjZEeVhJNFhxcnNoMjh4V1Q1S3B6QjRLYThMd1hETWlmeVN3cHg2NU0zMUk2dXI5blJTbUltOFdEemxGRWVqcjhqVG5tYlZNYVZJOVU0b3FRekZzaUlWaDMzX1E0YnJCbkpKb3JBZzZFY005X2VXWEow?oc=5",
+        "date": "2026-12-08T04:06:00+00:00"
+      },
+      "755cedb6bbe698c9776cac4d42e12edb2047050ebaf64a31894489f5c8cb9632": {
+        "id": "755cedb6bbe698c9776cac4d42e12edb2047050ebaf64a31894489f5c8cb9632",
+        "title": "NFL Week 14 latest intel, buzz questions, news, fantasy tips: What we're hearing",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMTN0cWN2TGdyLWJxUEZOVVhISWRwdEFLaWhuMDZvSDJhSE80c1IwZG9kSTBkZmgzbzYtckhfbGhVSDN0elVuRV9nazZObmpGalZxUXdEeWdHX2ZqNWU3WmRydkZ5LU9CV2R0Tl8tcnJvWjdCazM0WHpGX0JEQ3dVOWgzN1VGbmxrZkVSeGM3d2UyOWtIbi1BV2xXOWhuekk?oc=5",
+        "date": "2026-12-09T15:30:00+00:00"
+      },
+      "a7bd9435b9987c2789cff1266878dedbdc40adde090e71b0f08114c2fcfd57d7": {
+        "id": "a7bd9435b9987c2789cff1266878dedbdc40adde090e71b0f08114c2fcfd57d7",
+        "title": "Missouri QB Austin Simmons To Declare For 2027 NFL Draft",
+        "source": "ProFootballRumors.com",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcHkzWExzc2lPZGxOQXpjekwydkgtS1BJMkphTGJhdkwtbWpPZGlXZG1Cel9VclhjNWlEY24taWtSdWpYRjBUcWZoZUdzV093LU5SQWoxaF8yNFljOU85aDE1VnlUbWlLZlBzeHBKd3FNYjl2cElBT1dGUERFa01RUDhyWmNKN2QwYjhVVEM0azgyeUFKbDc3Q0hNYlF2aGc?oc=5",
+        "date": "2026-12-08T04:40:00+00:00"
+      },
+      "42dbd4616743dc5f176300d2ac4a4fe2383c4d760b403202439daa9bf1d4b29d": {
+        "id": "42dbd4616743dc5f176300d2ac4a4fe2383c4d760b403202439daa9bf1d4b29d",
+        "title": "Cyclones in the NFL: Week 13 Recap",
+        "source": "Iowa State Athletics",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMGNPcE02bkllMWs0OW13LXM5SmJia3NaS0tKRXpYT3B0QkJ0amNERDN1anNUQnlFZDlGNWJvTDJkcjV3LVl6MlBQNGZOb1B0YTZyWmtTUjczZTZXTksxaEFnOHpMeTRxSldZTjBoQWItYXpia1NqSHRINkw4RVV5aHo3Ti0?oc=5",
+        "date": "2026-12-09T19:39:12+00:00"
+      },
+      "00ba82d4200e0187b367ff92c2d0b1aa115408c681740d634e3dd489aee9bb2e": {
+        "id": "00ba82d4200e0187b367ff92c2d0b1aa115408c681740d634e3dd489aee9bb2e",
+        "title": "Cowboys vs. Seahawks: Where to watch 'Monday Night Football'",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQkZmS0hxX2RFaWszM2gtOVo0ZVVLWU54WGZ6LWxzQWZCaVItWWxXNERta1o4SWE1ZmRHVkh0VVowWlBXcGJiTTNWTDU4enBfN3dtcERSSGgwamxudmVjNGVMNG9xdzhPbHB1VkdBRV8tRnJia2lqMjRZRnA3em5EX2Npd2VVMlBTZ3Awbi1MOVloNzNvc2twU0s1LVpRZk5QMHc?oc=5",
+        "date": "2026-12-04T19:31:00+00:00"
+      },
+      "9b2bebbb116e246c848c3a10eb970a1f085091ebb11c7518aa9d38b4bf21ab3c": {
+        "id": "9b2bebbb116e246c848c3a10eb970a1f085091ebb11c7518aa9d38b4bf21ab3c",
+        "title": "Fantasy football matchup ranks: Barner, Jeanty look to maintain momentum in Week 14",
+        "source": "ESPN",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSHBRSjBMeHl4dS1GZWtjWUdGOTFNaE1JYThmNTRQRFpoRWlqT09zSklibmxiNEYtVGlSZ1hKTm9UeGxJbERISGVKUkdMTEtodUtUbGMtd0dPSWNaaE1wcHQwMWxUQktudldmR1ZucldnLTJiemg0d1VXc0hyZk5iQjMyaHFqakVtakNtVzRkUm41SnRIVXc3Skx1Uk9QZW9sdHZVMjR0WFJEZVlVczM3eXRxNA?oc=5",
+        "date": "2026-12-09T17:00:00+00:00"
+      },
+      "1cf737e2bfb4a67de39c87e33bead1f1bc43958063a589b24254db7f53731b26": {
+        "id": "1cf737e2bfb4a67de39c87e33bead1f1bc43958063a589b24254db7f53731b26",
+        "title": "Cowboys vs. Seahawks odds, picks, player props: Expert's NFL Week 13 best bets for Monday Night Football",
+        "source": "CBS Sports",
+        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQczNiRjBzRHhiOEg3SkxIYzQzSlc2dlhIUnBxbEFwQUkybWFnSVlMTWFIMkp0U1RFTkJfTzZRUWdremJtTTNDS2JuV2pXaVlFVk9iNEJqcUhTUzA0VnVwTktMOFM4QXhXSkF3ZkhVdjRrWUxZVEU3eF9nOUNoeDBYMEg0ZERrbDhyQXMxeHZ2dENNaVM1ZC0xRFdnbmF5THE1MzJ0NjhwQmxuS3RQSTZwb0hQM19pT1hOUjh0TEp4VzVIaDhBT3RzaEdRNkpncWgwSkFKWTFR?oc=5",
+        "date": "2026-12-08T00:55:26+00:00"
+      },
+      "cd54c4ef7aabe45df96b9d6e68959e9fcc14fc0768c893b6f0e1c05121b05a3b": {
+        "id": "cd54c4ef7aabe45df96b9d6e68959e9fcc14fc0768c893b6f0e1c05121b05a3b",
+        "title": "Reggie Wayne among 25 Pro Football Hall of Fame Class of 2027 semifinalists",
+        "source": "Colts.com",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPWFJydU5iV1dpd3ByTzVLakdKRENYMDlJVno1THJJNUxJOXZNYWw1Q1NBbnNUcFV3WXAyRW1Nb3JOZE9MU0ZlMlBBLTBMOGlVUTBxTWNfUmtkZjd1c243VGtlOWV2Sy1GRS1WNkRDdFJiU1c1RmNsSDhUTDM2dG50REVwVUpfT3ktVFdwN1BpM2ZFV3ZnRDZ6WktqZnJQMjA0SlFCeg?oc=5",
+        "date": "2026-12-08T22:14:12+00:00"
+      },
+      "0dc0a5294d04eb3df39e8d0e83f1453e0bf03a395772952dc773217381e29908": {
+        "id": "0dc0a5294d04eb3df39e8d0e83f1453e0bf03a395772952dc773217381e29908",
+        "title": "3 Steelers, including Roethlisberger and Brown, advance in Pro Football 2027 Hall of Fame vote",
+        "source": "Yahoo Sports",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTlJUMW1PY2VMQmR2RVlySkozakhxTDJrSG1YVGR4dk8yV0RPaG52N2hDeUdKUHo5MENmNlQ0dXdtTnZyRktGRUpzU2gxVnhDZTl0ekxMSjVVcE1NcWNYM1RpZjRsNTVlX0pOODlleWgxMl9KdjJtVnBsYU5lSnM0UDF5S29OamxoQUNLWkpSQUlFaWI2ZEZtUGN3?oc=5",
+        "date": "2026-12-08T17:33:43+00:00"
+      },
+      "b985e32d831756cda4163125c27ecd153c1d80c2176d8685017fcc822f4d292b": {
+        "id": "b985e32d831756cda4163125c27ecd153c1d80c2176d8685017fcc822f4d292b",
+        "title": "2026 NFL Offensive Line Rankings: All 32 Teams",
+        "source": "PFF",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE40R0dYWGU3bnNQRE5uVkxWMVltZ0YxbERnYzlKOTRhX3FvMUFSYnJyQVFCZW51cXV0ckRMMDNyeW9oU3MyMVRvcENiTExRQlhibTNFcl83LXNqOXNKTTVfcTBCR180MkN5?oc=5",
+        "date": "2026-12-09T11:45:00+00:00"
+      },
+      "a473984f67116a86b64d85f6940f324c033b4424cef3a7dfc5069c8e6f20c0f5": {
+        "id": "a473984f67116a86b64d85f6940f324c033b4424cef3a7dfc5069c8e6f20c0f5",
+        "title": "Garafolo: Seahawks signing RB Joe Mixon to practice squad | 'GMFB'",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdm9pYmVJMm1SNVpad2h2MWV0Si1WcVJEN2FUTExXR0JvbmJzanlqdW5xUzVnaTJIa1hrOFdIaVJFeVlSd1RONWp4al9MdEd3Vk5MYjFBanBTSFM4S25mRnAtX0haS2s4WngwLUJfSzFQOWNKQ1ppdmFPM2kzc0g0SFlOeW9uaWRKWUcwU0c1d3poZw?oc=5",
+        "date": "2026-12-09T15:12:38+00:00"
+      },
+      "0e8c977ea1b5a3886589e217d398dae427dbd652a8c7b4c8d6f2f1669a75d1ab": {
+        "id": "0e8c977ea1b5a3886589e217d398dae427dbd652a8c7b4c8d6f2f1669a75d1ab",
+        "title": "NFL DFS, Cowboys vs. Seahawks: Top daily Fantasy picks, lineups for 'Monday Night Football'",
+        "source": "CBS Sports",
+        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQUnJnNUJtOGhZajlTY2EtYzZIaEtzZzhsS1NvTFp6Z1c2OHd6TFdWTXdETXpCX3k1dDJkVXYzWDZBQmZwMk5LZFZjWEM2YnV6VFV4WEc2ZFZvc0F6RGlURkd3bGsxUi1haWE5dWFUS3BmeldsX1FFa3AzbGV1UXU4cTlESnUxMEROWTl5aFozX1lJNUlwc3pQREFTazl6VGluQWkzZFZrNTRtZm9kZzBlUENpaXd0YmFlNklOckhQNDBGY2J6blJ6TGhWQWQ0OWhvZFRPOGVpaklHdHNoTy00?oc=5",
+        "date": "2026-12-07T23:55:09+00:00"
+      },
+      "3235290e0a4cdab99623b2279330b78e1498ff1db6c7d7ee1378cfb99ae45edb": {
+        "id": "3235290e0a4cdab99623b2279330b78e1498ff1db6c7d7ee1378cfb99ae45edb",
+        "title": "NFL Week 13 Sunday aftermath: Analyzing Joe Brady's 4th-down decision; Shedeur Sanders wows",
+        "source": "NFL.com",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTFpNM0VicUdrQVV4UGtRcjRTc01sSWJlMTJFbW5PdkxBc0ViT0pRdnRuVzQxakFHM2xxOGQzYnRqcmVoZzN4QVRXV0ZjYmpMOWxzMFJEdHRESXhveV9EV243a1Z2d3lUSWJBdllSdVVCT1hBdmhlMjNqOW9IaTZaZWc0VVNlTEgzRzR2NHFFdTBQMXl0MDdGZ0JGb1I?oc=5",
+        "date": "2026-12-07T18:16:42+00:00"
+      },
+      "3df43ea0b9d550ef8d2a827b32448ffe49770927b26bab18a8674e65e90fbbda": {
+        "id": "3df43ea0b9d550ef8d2a827b32448ffe49770927b26bab18a8674e65e90fbbda",
+        "title": "Gators in the NFL: Week 13",
+        "source": "Florida Gators",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMnhJbnFiRnljdVdWMTVnQnhNR1BVS29MTzJqcm5EcUVncDRIRGVxNjltSjFTMGN0cHNZRmdZc0YwTmxrbGlwMTdKSXhXNm5xaWlwelZON25wZGRVbVF2Q3Jjb0h6UXlfTXRSTmw4RkR6eTZMYlpXQm1fbGNENGV3eg?oc=5",
+        "date": "2026-12-08T20:34:27+00:00"
+      }
+    },
+    "runs": [
+      "daily:2026-12-09"
+    ]
+  }
+}
