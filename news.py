@@ -16,7 +16,7 @@ def send(key,msg):
  p=urlparse(url)
  if p.scheme!='https' or p.hostname!='discord.com' or not re.fullmatch(r'/api/webhooks/\d+/[\w.-]+',p.path) or p.query or p.fragment: raise ValueError('Invalid webhook for '+key)
  for _ in range(4):
-  try: r=requests.post(url,json={'username':'The Lounge News','content':msg,'allowed_mentions':{'parse':[]}},timeout=20)
+  try: r=requests.post(url,json={'username':'The Lounge News','content':msg,'allowed_mentions':{'parse':[]},'flags':4},timeout=20)
   except requests.RequestException: raise RuntimeError('Webhook request failed: '+key) from None
   if r.status_code==429: time.sleep(min(30,float(r.json().get('retry_after',2)))); continue
   if not r.ok: raise RuntimeError(f'Webhook failed for {key}: HTTP {r.status_code}')
