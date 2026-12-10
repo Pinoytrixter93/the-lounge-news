@@ -31,7 +31,8 @@ CHANNEL_NAMES={
 }
 BOT_TOKEN=os.getenv('DISCORD_BOT_TOKEN','').strip()
 GUILD_ID=os.getenv('DISCORD_GUILD_ID','').strip()
-CHANNEL_OVERRIDES=json.loads(os.getenv('DISCORD_CHANNEL_IDS') or '{}')
+CHANNEL_OVERRIDES={'FITNESS':'1496734848059047946','FOOD':'1500250221454561351'}
+CHANNEL_OVERRIDES.update(json.loads(os.getenv('DISCORD_CHANNEL_IDS') or '{}'))
 def normalize_channel(name):
  return re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-')
 def api(method,path,**kw):
