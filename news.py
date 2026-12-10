@@ -112,103 +112,103 @@ def fetch(query):
   out.append({'id':ident,'title':title,'source':source,'link':link,'date':stamp.isoformat()})
  return out
 def espn_nfl_scoreboard(params):
- r=requests.get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',
-                params=params,headers={'User-Agent':'TheLoungeNews/1.2'},timeout=20)
- r.raise_for_status()
- return r.json()
+r=requests.get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard',
+               params=params,headers={'User-Agent':'TheLoungeNews/1.2'},timeout=20)
+r.raise_for_status()
+return r.json()
 def nfl_week_score_report():
- # Find the most recently completed regular-season or playoff matchup.
- # Do not guess results or publish an incomplete week.
- anchor=None
- for offset in range(1,9):
-  day=local.date()-dt.timedelta(days=offset)
-  board=espn_nfl_scoreboard({'dates':day.strftime('%Y%m%d'),'limit':100})
-  for game in board.get('events',[]):
-   stage=game.get('season',{}).get('type')
-   wn=game.get('week',{}).get('number')
-   if stage in (2,3) and wn and game.get('status',{}).get('type',{}).get('completed'):
-    anchor=game
-    break
-  if anchor: break
- if not anchor:
-  print('NFL: No completed games to recap; skipping.')
+# Find the most recently completed regular-season or playoff matchup.
+# Do not guess results or publish an incomplete week.
+anchor=None
+for offset in range(1,9):
+ day=local.date()-dt.timedelta(days=offset)
+ board=espn_nfl_scoreboard({'dates':day.strftime('%Y%m%d'),'limit':100})
+ for game in board.get('events',[]):
+  stage=game.get('season',{}).get('type')
+  wn=game.get('week',{}).get('number')
+  if stage in (2,3) and wn and game.get('status',{}).get('type',{}).get('completed'):
+   anchor=game
+   break
+ if anchor: break
+if not anchor:
+ print('NFL: No completed games to recap; skipping.')
+ return
+season=anchor['season']['year']
+stage=anchor['season']['type']
+week=anchor['week']['number']
+key=f'nfl_scores:{season}:{stage}:{week}'
+nfl_state=state.setdefault('NFL',{'seen':{},'archive':{},'runs':[]})
+if key in nfl_state.get('runs',[]) and not preview:
+ print('NFL: Scores already posted for '+key)
+ return
+board=espn_nfl_scoreboard({'dates':str(season),'seasontype':stage,'week':week,'limit':100})
+games=[g for g in board.get('events',[]) if g.get('season',{}).get('type')==stage
+       and g.get('week',{}).get('number')==week]
+# Guard against partial/inaccurate data. Regular-season weeks have at least 10 games.
+if not games or (stage==2 and len(games)<10):
+ print('NFL: Incomplete schedule returned; postponing recap for '+key)
+ return
+if any(not g.get('status',{}).get('type',{}).get('completed') for g in games):
+ print('NFL: Some games not final; postponing recap for '+key)
+ return
+results=[]
+for game in sorted(games,key=lambda x:x.get('date','')):
+ comp=game.get('competitions',[{}])[0].get('competitors',[])
+ away=next((t for t in comp if t.get('homeAway')=='away'),None)
+ home=next((t for t in comp if t.get('homeAway')=='home'),None)
+ if not away or not home or away.get('score') is None or home.get('score') is None:
+  print('NFL: Missing score data; postponing recap for '+key)
   return
- season=anchor['season']['year']
- stage=anchor['season']['type']
- week=anchor['week']['number']
- key=f'nfl_scores:{season}:{stage}:{week}'
- nfl_state=state.setdefault('NFL',{'seen':{},'archive':{},'runs':[]})
- if key in nfl_state.get('runs',[]) and not preview:
-  print('NFL: Scores already posted for '+key)
-  return
- board=espn_nfl_scoreboard({'dates':str(season),'seasontype':stage,'week':week,'limit':100})
- games=[g for g in board.get('events',[]) if g.get('season',{}).get('type')==stage
-        and g.get('week',{}).get('number')==week]
- # Guard against partial/inaccurate data. Regular-season weeks have at least 10 games.
- if not games or (stage==2 and len(games)<10):
-  print('NFL: Incomplete schedule returned; postponing recap for '+key)
-  return
- if any(not g.get('status',{}).get('type',{}).get('completed') for g in games):
-  print('NFL: Some games not final; postponing recap for '+key)
-  return
- results=[]
- for game in sorted(games,key=lambda x:x.get('date','')):
-  comp=game.get('competitions',[{}])[0].get('competitors',[])
-  away=next((t for t in comp if t.get('homeAway')=='away'),None)
-  home=next((t for t in comp if t.get('homeAway')=='home'),None)
-  if not away or not home or away.get('score') is None or home.get('score') is None:
-   print('NFL: Missing score data; postponing recap for '+key)
-   return
-  an=clean(away['team'].get('abbreviation') or away['team'].get('displayName','Away'))
-  hn=clean(home['team'].get('abbreviation') or home['team'].get('displayName','Home'))
-  results.append((game.get('date',''),f'{an} {away["score"]} — {hn} {home["score"]}'))
- stage_label='Playoffs' if stage==3 else 'Regular Season'
- header=f'🏈 **NFL {stage_label} — Week {week} | All Final Scores**'
- lines=[header,'✅ Every listed game is final.']
- lines.extend('• '+s for _,s in results)
- lines.append(f'🏟️ {len(results)} games | Scores: ESPN')
- lines.append('💬 Which result surprised you the most?')
- msg='\n'.join(lines)
- if len(msg)>1950: raise ValueError('NFL score report exceeded Discord length')
- if send('NFL',msg):
-  nfl_state['runs']=(nfl_state.get('runs',[])+[key])[-60:]
-  if not preview: save()
-  print('NFL: Posted complete scoreboard for '+key)
+ an=clean(away['team'].get('abbreviation') or away['team'].get('displayName','Away'))
+ hn=clean(home['team'].get('abbreviation') or home['team'].get('displayName','Home'))
+ results.append((game.get('date',''),f'{an} {away["score"]} — {hn} {home["score"]}'))
+stage_label='Playoffs' if stage==3 else 'Regular Season'
+header=f'🏈 **NFL {stage_label} — Week {week} | All Final Scores**'
+lines=[header,'✅ Every listed game is final.']
+lines.extend('• '+s for _,s in results)
+lines.append(f'🏟️ {len(results)} games | Scores: ESPN')
+lines.append('💬 Which result surprised you the most?')
+msg='\n'.join(lines)
+if len(msg)>1950: raise ValueError('NFL score report exceeded Discord length')
+if send('NFL',msg):
+ nfl_state['runs']=(nfl_state.get('runs',[])+[key])[-60:]
+ if not preview: save()
+ print('NFL: Posted complete scoreboard for '+key)
 errors=[]
 if nfl_scores_mode:
- try: nfl_week_score_report()
- except Exception as e:
-  errors.append('NFL')
-  print(f'NFL scores: {type(e).__name__}: {e}',file=sys.stderr)
+try: nfl_week_score_report()
+except Exception as e:
+ errors.append('NFL')
+ print(f'NFL scores: {type(e).__name__}: {e}',file=sys.stderr)
 if not nfl_scores_mode:
- for key,(label,query) in TOPICS.items():
+for key,(label,query) in TOPICS.items():
 
-  if weekly and key=='NFL': continue
-  if not preview and key not in CHANNELS and (BOT_TOKEN or key not in hooks): continue
-  try:
-   if test: send(key,'🤖 **The Lounge News** — connection successful! '+label); continue
-   rec=state.setdefault(key,{'seen':{},'archive':{},'runs':[]}); period=('weekly:'+str(local.date()-dt.timedelta(days=local.weekday()))) if weekly else 'daily:'+str(local.date())
-   if period in rec['runs'] and not preview: continue
-   if key=='POSITIVE':
-    msg=f'**{label} — {"Weekly reflection" if weekly else "Daily thought"}**\n'+QUOTES[(local.toordinal()+int(weekly))%len(QUOTES)]+'\n💬 What is one thing you are looking forward to?'
-   else:
-    fresh=fetch(query); archive=rec['archive']; archive.update({a['id']:a for a in fresh}); archive={i:a for i,a in archive.items() if (now-dt.datetime.fromisoformat(a['date'])).days<7}; rec['archive']=archive
-    candidates=sorted(archive.values(),key=lambda a:a['date'],reverse=True)
-    if not weekly: candidates=[a for a in candidates if a['id'] not in rec['seen'] and (now-dt.datetime.fromisoformat(a['date'])).total_seconds()<48*3600]
-    msg=f'**{label} — {"Weekly recap" if weekly else "Daily headlines"} | {local:%b %d, %Y}**'; selected=[]
-    for a in candidates[:(8 if weekly else 4)]:
-     headline=a['title'][:180].replace('[','\\[').replace(']','\\]').replace('*','\\*')
-     source=a['source'][:65].replace('*','\\*')
-     line=f"\n• **{headline}** — {source} · [Read Article]({a['link']})"
-     if len(msg)+len(line)>1750: break
-     msg+=line; selected.append(a)
-    if not selected: msg+='\nNo new qualifying headlines found in the available feed.'
-    else: msg+=f'\n📰 {len(selected)} selected reports. See linked sources for full details.\n💬 Which story caught your attention?'
-   if not send(key,msg): continue
-   if key!='POSITIVE' and not weekly: rec['seen'].update({a['id']:now.isoformat() for a in selected})
-   rec['seen']={i:d for i,d in rec['seen'].items() if (now-dt.datetime.fromisoformat(d)).days<30}; rec['runs']=(rec['runs']+[period])[-40:]
-   if not preview: save()
-  except Exception as e:
-   errors.append(key)
-   print(f'{key}: {type(e).__name__}: {e}',file=sys.stderr)
+ if weekly and key=='NFL': continue
+ if not preview and key not in CHANNELS and (BOT_TOKEN or key not in hooks): continue
+ try:
+  if test: send(key,'🤖 **The Lounge News** — connection successful! '+label); continue
+  rec=state.setdefault(key,{'seen':{},'archive':{},'runs':[]}); period=('weekly:'+str(local.date()-dt.timedelta(days=local.weekday()))) if weekly else 'daily:'+str(local.date())
+  if period in rec['runs'] and not preview: continue
+  if key=='POSITIVE':
+   msg=f'**{label} — {"Weekly reflection" if weekly else "Daily thought"}**\n'+QUOTES[(local.toordinal()+int(weekly))%len(QUOTES)]+'\n💬 What is one thing you are looking forward to?'
+  else:
+   fresh=fetch(query); archive=rec['archive']; archive.update({a['id']:a for a in fresh}); archive={i:a for i,a in archive.items() if (now-dt.datetime.fromisoformat(a['date'])).days<7}; rec['archive']=archive
+   candidates=sorted(archive.values(),key=lambda a:a['date'],reverse=True)
+   if not weekly: candidates=[a for a in candidates if a['id'] not in rec['seen'] and (now-dt.datetime.fromisoformat(a['date'])).total_seconds()<48*3600]
+   msg=f'**{label} — {"Weekly recap" if weekly else "Daily headlines"} | {local:%b %d, %Y}**'; selected=[]
+   for a in candidates[:(8 if weekly else 4)]:
+    headline=a['title'][:180].replace('[','\\[').replace(']','\\]').replace('*','\\*')
+    source=a['source'][:65].replace('*','\\*')
+    line=f"\n• **{headline}** — {source} · [Read Article]({a['link']})"
+    if len(msg)+len(line)>1750: break
+    msg+=line; selected.append(a)
+   if not selected: msg+='\nNo new qualifying headlines found in the available feed.'
+   else: msg+=f'\n📰 {len(selected)} selected reports. See linked sources for full details.\n💬 Which story caught your attention?'
+  if not send(key,msg): continue
+  if key!='POSITIVE' and not weekly: rec['seen'].update({a['id']:now.isoformat() for a in selected})
+  rec['seen']={i:d for i,d in rec['seen'].items() if (now-dt.datetime.fromisoformat(d)).days<30}; rec['runs']=(rec['runs']+[period])[-40:]
+  if not preview: save()
+ except Exception as e:
+  errors.append(key)
+  print(f'{key}: {type(e).__name__}: {e}',file=sys.stderr)
 if errors: sys.exit(1)
