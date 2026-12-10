@@ -16,17 +16,17 @@ CHANNEL_NAMES={
  'BASEBALL':['baseball','mlb'],
  'RUGBY':['rugby'],
  'GOLF':['golf','golf-and-bikini-golf','bikini-golf'],
- 'MMA':['mma','ufc','mma-and-ufc'],
- 'BOXING':['boxing'],
- 'WRESTLING':['wrestling','wwe','wrestling-and-wwe'],
- 'BKFC':['bkfc','bare-knuckle'],
+ 'MMA':['mma-wrestling-boxing','mma','ufc','mma-and-ufc'],
+ 'BOXING':['mma-wrestling-boxing','boxing'],
+ 'WRESTLING':['mma-wrestling-boxing','wrestling','wwe','wrestling-and-wwe'],
+ 'BKFC':['mma-wrestling-boxing','bkfc','bare-knuckle'],
  'FITNESS':['fitness','fitness-news'],
- 'FOOD':['healthy-foods','healthy-food','nutrition'],
+ 'FOOD':['healthy-foodies','healthy-foods','healthy-food','nutrition'],
  'PETS':['pets','pet-news'],
  'OUTDOORS':['outdoor-activities','outdoors','outdoor-adventures'],
  'HOUSE':['dream-house','dream-home'],
  'MUSIC':['music','music-news'],
- 'POSITIVE':['positive-thoughts-and-quotes','positive-thoughts','positive-quotes','motivation'],
+ 'POSITIVE':['positive-thoughts-quotes','positive-thoughts-and-quotes','positive-thoughts','positive-quotes','motivation'],
  'GAMING':['gaming-news','gaming','video-games']
 }
 BOT_TOKEN=os.getenv('DISCORD_BOT_TOKEN','').strip()
