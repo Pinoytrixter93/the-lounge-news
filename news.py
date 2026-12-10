@@ -52,7 +52,9 @@ for key,(label,query) in TOPICS.items():
    if not weekly: candidates=[a for a in candidates if a['id'] not in rec['seen'] and (now-dt.datetime.fromisoformat(a['date'])).total_seconds()<48*3600]
    msg=f'**{label} — {"Weekly recap" if weekly else "Daily headlines"} | {local:%b %d, %Y}**'; selected=[]
    for a in candidates[:(8 if weekly else 4)]:
-    line=f"\n• **{a['title'][:220]}** — {a['source'][:80]}\n<{a['link']}>"
+    headline=a['title'][:180].replace('[','\\[').replace(']','\\]').replace('*','\\*')
+    source=a['source'][:65].replace('*','\\*')
+    line=f"\n• **{headline}** — {source} · [Read Article]({a['link']})"
     if len(msg)+len(line)>1750: break
     msg+=line; selected.append(a)
    if not selected: msg+='\nNo new qualifying headlines found in the available feed.'
