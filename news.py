@@ -3,9 +3,9 @@ from urllib.parse import urlencode,urlparse
 import requests,feedparser
 from zoneinfo import ZoneInfo
 from pathlib import Path
-TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news')}
+TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"')}
 QUOTES=['Progress is still progress when nobody is watching.','Make room for the things that make ordinary days better.','You can change direction without giving up on yourself.','Small promises kept to yourself can build lasting confidence.','Give yourself time to grow without comparing your timeline.','A difficult day does not erase the work you have done.','Enjoy the life you are building, not just the destination.']
-STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'
+STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'
 state=json.loads(STATE.read_text()) if STATE.exists() else {}; hooks=json.loads(os.getenv('DISCORD_WEBHOOKS') or '{}')
 def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',s))).strip().replace('@','＠')
 def save(): STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2))
@@ -27,7 +27,8 @@ CHANNEL_NAMES={
  'HOUSE':['dream-house','dream-home'],
  'MUSIC':['music','music-news'],
  'POSITIVE':['positive-thoughts-quotes','positive-thoughts-and-quotes','positive-thoughts','positive-quotes','motivation'],
- 'GAMING':['gaming-news','gaming','video-games']
+ 'GAMING':['gaming-news','gaming','video-games'],
+ 'COD':['call-of-duty','call-of-duty-news','cod','cod-news','callofduty']
 }
 BOT_TOKEN=os.getenv('DISCORD_BOT_TOKEN','').strip()
 GUILD_ID=os.getenv('DISCORD_GUILD_ID','').strip()
@@ -174,13 +175,54 @@ def nfl_week_score_report():
   nfl_state['runs']=(nfl_state.get('runs',[])+[key])[-60:]
   if not preview: save()
   print('NFL: Posted complete scoreboard for '+key)
+def cod_event_alerts():
+ if 'COD' not in CHANNELS and (BOT_TOKEN or 'COD' not in hooks):
+  print('COD: Call of Duty channel not found; event check skipped.')
+  return
+ # Only send announcements published by official COD or CDL sources.
+ query='("Call of Duty" OR "Call of Duty League") (livestream OR "live event" OR tournament OR showcase OR reveal OR "how to watch" OR broadcast) (site:callofduty.com OR site:callofdutyleague.com)'
+ articles=fetch(query)
+ official=('call of duty','call of duty league','activision')
+ matches=[]
+ for a in articles:
+  if not any(name in a['source'].lower() for name in official): continue
+  if not re.search(r'\\b(live|livestream|stream|event|tournament|major|showcase|reveal|watch|broadcast|kickoff|championship)\\b',a['title'],re.I): continue
+  age=(now-dt.datetime.fromisoformat(a['date'])).total_seconds()
+  if age<0 or age>72*3600: continue
+  matches.append(a)
+ rec=state.setdefault('COD_EVENTS',{'seen':{}})
+ for a in sorted(matches,key=lambda x:x['date'])[:4]:
+  if a['id'] in rec['seen']: continue
+  esports='league' in (a['title']+' '+a['source']).lower() or 'cdl' in a['title'].lower()
+  if esports:
+   watch='https://www.twitch.tv/callofduty_esports'
+   youtube='https://www.youtube.com/channel/UCbLIqv9Puhyp9_ZjVtfOy7w'
+  else:
+   watch='https://www.twitch.tv/callofduty'
+   youtube='https://www.youtube.com/channel/UC9YydG57epLqxA9cTzZXSeQ'
+  msg=('📢 **CALL OF DUTY — OFFICIAL EVENT ANNOUNCEMENT**\\n'
+       + '**'+a['title'][:165].replace('*','')+'**\\n'
+       + '📰 '+a['source'][:50]+' · [Event details]('+a['link']+')\\n'
+       + '📺 Official watch channels (check the announcement for the confirmed stream and start time):\\n'
+       + '[Twitch]('+watch+') · [YouTube]('+youtube+')\\n'
+       + '⏰ This is an event announcement, **not a verified live-now notification**.')
+  if send('COD',msg):
+   rec['seen'][a['id']]=now.isoformat()
+   if not preview: save()
+ rec['seen']={k:v for k,v in rec['seen'].items() if (now-dt.datetime.fromisoformat(v)).days<45}
+ if not preview: save()
 errors=[]
+if cod_events_mode:
+ try: cod_event_alerts()
+ except Exception as e:
+  errors.append('COD_EVENTS')
+  print(f'COD event monitor: {type(e).__name__}: {e}',file=sys.stderr)
 if nfl_scores_mode:
  try: nfl_week_score_report()
  except Exception as e:
   errors.append('NFL')
   print(f'NFL scores: {type(e).__name__}: {e}',file=sys.stderr)
-if not nfl_scores_mode:
+if not nfl_scores_mode and not cod_events_mode:
  for key,(label,query) in TOPICS.items():
 
   if weekly and key=='NFL': continue
@@ -211,4 +253,4 @@ if not nfl_scores_mode:
   except Exception as e:
    errors.append(key)
    print(f'{key}: {type(e).__name__}: {e}',file=sys.stderr)
- if errors: sys.exit(1)
+if errors: sys.exit(1)
