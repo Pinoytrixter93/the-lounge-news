@@ -9,10 +9,72 @@ STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astime
 state=json.loads(STATE.read_text()) if STATE.exists() else {}; hooks=json.loads(os.getenv('DISCORD_WEBHOOKS') or '{}')
 def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',s))).strip().replace('@','＠')
 def save(): STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2))
+# Match existing Discord channels by their names. Unknown channels are never guessed.
+CHANNEL_NAMES={
+ 'NFL':['football','nfl','nfl-news'],
+ 'BASKETBALL':['basketball','nba','nba-news'],
+ 'BASEBALL':['baseball','mlb'],
+ 'RUGBY':['rugby'],
+ 'GOLF':['golf','golf-and-bikini-golf','bikini-golf'],
+ 'MMA':['mma','ufc','mma-and-ufc'],
+ 'BOXING':['boxing'],
+ 'WRESTLING':['wrestling','wwe','wrestling-and-wwe'],
+ 'BKFC':['bkfc','bare-knuckle'],
+ 'FITNESS':['fitness','fitness-news'],
+ 'FOOD':['healthy-foods','healthy-food','nutrition'],
+ 'PETS':['pets','pet-news'],
+ 'OUTDOORS':['outdoor-activities','outdoors','outdoor-adventures'],
+ 'HOUSE':['dream-house','dream-home'],
+ 'MUSIC':['music','music-news'],
+ 'POSITIVE':['positive-thoughts-and-quotes','positive-thoughts','positive-quotes','motivation'],
+ 'GAMING':['gaming-news','gaming','video-games']
+}
+BOT_TOKEN=os.getenv('DISCORD_BOT_TOKEN','').strip()
+GUILD_ID=os.getenv('DISCORD_GUILD_ID','').strip()
+CHANNEL_OVERRIDES=json.loads(os.getenv('DISCORD_CHANNEL_IDS') or '{}')
+def normalize_channel(name):
+ return re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-')
+def api(method,path,**kw):
+ headers={'Authorization':'Bot '+BOT_TOKEN,'User-Agent':'TheLoungeNews/1.1'}
+ for attempt in range(4):
+  r=requests.request(method,'https://discord.com/api/v10'+path,headers=headers,timeout=20,**kw)
+  if r.status_code==429:
+   time.sleep(min(30,float(r.json().get('retry_after',2)))); continue
+  if not r.ok: raise RuntimeError('Discord API HTTP '+str(r.status_code)+' on '+path.split('?')[0])
+  return r.json() if r.content else {}
+ raise RuntimeError('Discord API rate limited')
+def find_channels():
+ if not BOT_TOKEN: return {}
+ if not GUILD_ID.isdigit(): raise ValueError('Missing Discord guild ID')
+ channels=api('GET','/guilds/'+GUILD_ID+'/channels')
+ text_channels=[ch for ch in channels if ch.get('type') in (0,5)]
+ index={}
+ for ch in text_channels:
+  index.setdefault(normalize_channel(ch['name']),[]).append(ch)
+ found={}
+ for key in TOPICS:
+  override=str(CHANNEL_OVERRIDES.get(key,'')).strip()
+  if override:
+   if any(str(ch['id'])==override for ch in text_channels): found[key]=override
+   else: print('Skipping '+key+': invalid channel override',file=sys.stderr)
+   continue
+  for alias in CHANNEL_NAMES[key]:
+   matches=index.get(alias,[])
+   if len(matches)==1:
+    found[key]=str(matches[0]['id']); break
+   if len(matches)>1: print('Skipping ambiguous channel '+alias,file=sys.stderr)
+  if key not in found: print('No matching channel found for '+key,file=sys.stderr)
+ return found
+CHANNELS=find_channels()
 def send(key,msg):
- if preview: print(msg); return
+ if preview: print(msg); return True
+ if BOT_TOKEN:
+  channel_id=CHANNELS.get(key)
+  if not channel_id: return False
+  api('POST','/channels/'+channel_id+'/messages',json={'content':msg,'allowed_mentions':{'parse':[]},'flags':4})
+  return True
  url=hooks.get(key)
- if not url: return
+ if not url: return False
  p=urlparse(url)
  if p.scheme!='https' or p.hostname!='discord.com' or not re.fullmatch(r'/api/webhooks/\d+/[\w.-]+',p.path) or p.query or p.fragment: raise ValueError('Invalid webhook for '+key)
  for _ in range(4):
@@ -20,7 +82,7 @@ def send(key,msg):
   except requests.RequestException: raise RuntimeError('Webhook request failed: '+key) from None
   if r.status_code==429: time.sleep(min(30,float(r.json().get('retry_after',2)))); continue
   if not r.ok: raise RuntimeError(f'Webhook failed for {key}: HTTP {r.status_code}')
-  return
+  return True
  raise RuntimeError('Rate limit: '+key)
 def fetch(query):
  url='https://news.google.com/rss/search?'+urlencode({'q':query+' when:8d','hl':'en-US','gl':'US','ceid':'US:en'})
@@ -39,7 +101,7 @@ def fetch(query):
  return out
 errors=[]
 for key,(label,query) in TOPICS.items():
- if not preview and key not in hooks: continue
+ if not preview and key not in CHANNELS and (BOT_TOKEN or key not in hooks): continue
  try:
   if test: send(key,'🤖 **The Lounge News** — connection successful! '+label); continue
   rec=state.setdefault(key,{'seen':{},'archive':{},'runs':[]}); period=('weekly:'+str(local.date()-dt.timedelta(days=local.weekday()))) if weekly else 'daily:'+str(local.date())
@@ -59,7 +121,7 @@ for key,(label,query) in TOPICS.items():
     msg+=line; selected.append(a)
    if not selected: msg+='\nNo new qualifying headlines found in the available feed.'
    else: msg+=f'\n📰 {len(selected)} selected reports. See linked sources for full details.\n💬 Which story caught your attention?'
-  send(key,msg)
+  if not send(key,msg): continue
   if key!='POSITIVE' and not weekly: rec['seen'].update({a['id']:now.isoformat() for a in selected})
   rec['seen']={i:d for i,d in rec['seen'].items() if (now-dt.datetime.fromisoformat(d)).days<30}; rec['runs']=(rec['runs']+[period])[-40:]
   if not preview: save()
