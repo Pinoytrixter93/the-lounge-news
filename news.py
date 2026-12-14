@@ -8,9 +8,9 @@ QUOTES=['Progress is still progress when nobody is watching.','Make room for the
 STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'; live_fights_mode=mode=='live_fights'
 # Re-enable only weekly community posts. Other automatic modes were failing
 # before this change, and are intentionally not resumed here.
-if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and (not weekly or local.date() < dt.date(2026,12,20)):
- print('No post: only future Sunday community announcements are enabled.')
- raise SystemExit(0)
+if os.getenv('GITHUB_EVENT_NAME') != 'workflow_dispatch' or not weekly or local.date() != dt.date(2026,12,13):
+ raise SystemExit('This branch only sends the requested Dec. 13 Eastern weekly replacement batch.')
+REPOST_KEYS = set('BASKETBALL BASEBALL RUGBY GOLF MMA BOXING WRESTLING BKFC FITNESS FOOD PETS OUTDOORS HOUSE MUSIC POSITIVE COD'.split())
 WEEKLY_EDITORIAL = {
  "BASKETBALL": [
   "THE LITTLE PLAYS THAT WIN GAMES",
@@ -163,6 +163,8 @@ CHANNEL_NAMES={
  'LIVE_FIGHTS':['sports']
 }
 BOT_TOKEN=os.getenv('DISCORD_BOT_TOKEN','').strip()
+if not BOT_TOKEN:
+ raise SystemExit('Bot access is required to verify destinations and avoid duplicate reposts.')
 GUILD_ID=os.getenv('DISCORD_GUILD_ID','').strip()
 CHANNEL_OVERRIDES={'FITNESS':'1496734848059047946','FOOD':'1500250221454561351','COD':'1562191339011969035'}
 CHANNEL_OVERRIDES.update(json.loads(os.getenv('DISCORD_CHANNEL_IDS') or '{}'))
@@ -216,6 +218,11 @@ def send(key,msg):
  if BOT_TOKEN:
   channel_id=CHANNELS.get(key)
   if not channel_id: return False
+  first_line=msg.splitlines()[0]
+  recent=api('GET','/channels/'+channel_id+'/messages',params={'limit':50})
+  if any(m.get('author',{}).get('bot') and m.get('content','').splitlines()[:1]==[first_line] and m.get('timestamp','').startswith(('2026-12-13','2026-12-14')) for m in recent):
+   print('WEEKLY REPOST ALREADY PRESENT: '+key,flush=True)
+   return True
   result=api('POST','/channels/'+channel_id+'/messages',json={'content':msg,'allowed_mentions':{'parse':[]},'flags':4})
   if not result.get('id') or str(result.get('channel_id'))!=channel_id:
    raise RuntimeError('Discord receipt missing or destination mismatch: '+key)
@@ -404,15 +411,13 @@ weekly_destinations = set()
 if not nfl_scores_mode and not cod_events_mode and not live_fights_mode:
  for key,(label,query) in TOPICS.items():
 
-  if key=='LIVE_FIGHTS': continue
-  if weekly and key=='NFL': continue
+  if key not in REPOST_KEYS: continue
   if not preview and key not in CHANNELS and (BOT_TOKEN or key not in hooks): continue
   try:
    if test: send(key,'🤖 **The Lounge News** — connection successful! '+label); continue
    rec=state.setdefault(key,{'seen':{},'archive':{},'runs':[]}); period=('weekly:'+str(local.date()-dt.timedelta(days=local.weekday()))) if weekly else 'daily:'+str(local.date())
    if weekly:
     destination=CHANNELS.get(key) if BOT_TOKEN else hooks.get(key)
-    if destination and destination in weekly_destinations: continue
    if period in rec['runs'] and not preview:
     if weekly and destination: weekly_destinations.add(destination)
     continue
