@@ -216,7 +216,10 @@ def send(key,msg):
  if BOT_TOKEN:
   channel_id=CHANNELS.get(key)
   if not channel_id: return False
-  api('POST','/channels/'+channel_id+'/messages',json={'content':msg,'allowed_mentions':{'parse':[]},'flags':4})
+  result=api('POST','/channels/'+channel_id+'/messages',json={'content':msg,'allowed_mentions':{'parse':[]},'flags':4})
+  if not result.get('id') or str(result.get('channel_id'))!=channel_id:
+   raise RuntimeError('Discord receipt missing or destination mismatch: '+key)
+  if weekly: print('WEEKLY DELIVERED: '+key,flush=True)
   return True
  url=hooks.get(key)
  if not url: return False
@@ -227,6 +230,7 @@ def send(key,msg):
   except requests.RequestException: raise RuntimeError('Webhook request failed: '+key) from None
   if r.status_code==429: time.sleep(min(30,float(r.json().get('retry_after',2)))); continue
   if not r.ok: raise RuntimeError(f'Webhook failed for {key}: HTTP {r.status_code}')
+  if weekly: print('WEEKLY WEBHOOK ACCEPTED: '+key,flush=True)
   return True
  raise RuntimeError('Rate limit: '+key)
 def fetch(query):
