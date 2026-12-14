@@ -3,9 +3,140 @@ from urllib.parse import urlencode,urlparse
 import requests,feedparser
 from zoneinfo import ZoneInfo
 from pathlib import Path
-TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"')},'LIVE_FIGHTS':('🥊 Live Fight Alerts','')
+TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"'),'LIVE_FIGHTS':('🥊 Live Fight Alerts','')}
 QUOTES=['Progress is still progress when nobody is watching.','Make room for the things that make ordinary days better.','You can change direction without giving up on yourself.','Small promises kept to yourself can build lasting confidence.','Give yourself time to grow without comparing your timeline.','A difficult day does not erase the work you have done.','Enjoy the life you are building, not just the destination.']
 STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'; live_fights_mode=mode=='live_fights'
+# Re-enable only weekly community posts. Other automatic modes were failing
+# before this change, and are intentionally not resumed here.
+if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and (not weekly or local.date() < dt.date(2026,12,20)):
+ print('No post: only future Sunday community announcements are enabled.')
+ raise SystemExit(0)
+WEEKLY_EDITORIAL = {
+ "BASKETBALL": [
+  "THE LITTLE PLAYS THAT WIN GAMES",
+  "A late three gets replayed all night. A clean box-out, an extra pass, or someone hustling back on defense usually doesn’t. Watch one possession without following the ball and see what you notice.",
+  "THE PLAYER YOU TRUST",
+  "Every fan has a player they want holding the ball when a game gets tight. Sometimes it’s the star. Sometimes it’s the role player who makes the right read every time.",
+  "Who would you trust with the last possession, and why?"
+ ],
+ "BASEBALL": [
+  "THE AT-BAT YOU REMEMBER",
+  "A long at-bat can turn into its own little game. The hitter fouls off a tough pitch, the crowd starts leaning forward, and suddenly everyone wants to see what comes next.",
+  "THE PART BETWEEN THE BIG HITS",
+  "Next time you watch, pick one batter and follow how they work the count. Watching the choices pitch by pitch makes even a quiet inning more interesting.",
+  "Would you rather see a walk-off homer or a pitcher finish a no-hitter?"
+ ],
+ "RUGBY": [
+  "THE WORK BEFORE THE TRY",
+  "The player who crosses the line gets the picture, but watch the support runs and quick decisions that made the space. A move looks obvious in the replay because several people did their jobs at once.",
+  "A SMALL THING TO WATCH",
+  "Pick one phase next match and follow the player arriving just behind the ball carrier. You can learn a lot about the shape of the attack before the pass is thrown.",
+  "What hooked you on rugby: a team, a player, or a match?"
+ ],
+ "GOLF": [
+  "ONE SHOT WORTH REMEMBERING",
+  "You can have a rough round and still walk off thinking about the one shot that felt exactly right. Sometimes it’s a solid drive. Sometimes it’s just getting out of trouble without making it worse.",
+  "PLAY THE SHOT YOU HAVE",
+  "Before swinging, pick a spot you’d be happy to play from next. That small decision can make an awkward lie feel a lot less dramatic.",
+  "What feels better to you: a clean drive or sinking a long putt?"
+ ],
+ "MMA": [
+  "WHAT HAPPENS BEFORE THE FINISH",
+  "A finish can make a fight look simple in hindsight. Watch the feints, the changes in distance, and the moments when someone starts reacting early. That’s often where the story is.",
+  "A DIFFERENT WAY TO WATCH",
+  "Pick one round and watch how the fighters reset after an exchange. The next decision is sometimes more interesting than the exchange itself.",
+  "What makes a fight memorable for you: the finish or the back-and-forth?"
+ ],
+ "BOXING": [
+  "THE PUNCH THAT SETS THE PACE",
+  "It’s easy to wait for the clean power shot. Try watching the jab for a round instead. Sometimes it’s there to score, sometimes to buy space, and sometimes just to see how the other boxer reacts.",
+  "WATCH THE FEET",
+  "Notice who can step away and still be ready to throw. That little reset tells you a lot about who’s comfortable at that distance.",
+  "Which boxer made you appreciate the finer points of the sport?"
+ ],
+ "WRESTLING": [
+  "THE CROWD TELLS YOU SOMETHING",
+  "A match can look straightforward on paper and still have the whole room standing by the end. Listen for the moment when the crowd stops waiting for the next move and starts caring who wins.",
+  "A FEUD YOU CAN EXPLAIN IN ONE SENTENCE",
+  "The best stories give you someone to pull for and a reason to keep showing up. You don’t need a complicated backstory if the audience understands what each person wants.",
+  "What rivalry would you show someone who’s never watched wrestling?"
+ ],
+ "BKFC": [
+  "THE MOMENT A ROUND TURNS",
+  "Sometimes the biggest change in a round is quiet: one fighter stops chasing, settles down, and starts making better choices about distance. Watch for that shift when you catch a replay.",
+  "PACE VS. PRESSURE",
+  "Instead of just counting exchanges, notice who decides when they happen. There’s a difference between moving forward and making the other fighter uncomfortable.",
+  "Do you enjoy a patient matchup or a fast-paced one more?"
+ ],
+ "FITNESS": [
+  "THE WORKOUT YOU CAN REPEAT",
+  "A big session feels good, but an ordinary workout you can fit in on a busy week is worth keeping. Pick one movement you enjoy and give yourself a simple reason to come back to it.",
+  "MAKE NEXT WEEK EASIER",
+  "Write down what you did and how it felt. Next time you won’t have to guess where to start, and a small improvement is easier to spot.",
+  "What’s one small gym win you’re proud of this week?"
+ ],
+ "FOOD": [
+  "THE MEAL YOU ACTUALLY WANT TO MAKE",
+  "The useful meal ideas are the ones that sound good when you’re tired. Start with a dish you already love, then find one easy add-on you’ll actually eat: a side of fruit, vegetables you like, or leftovers you can heat up.",
+  "MAKE A LITTLE EXTRA",
+  "If you’re already chopping or cooking, make enough for one more lunch. That second portion is a lot easier to grab when the work is already done.",
+  "What’s your go-to meal when you want something good without a whole project?"
+ ],
+ "PETS": [
+  "THE HABIT THAT MAKES YOU LAUGH",
+  "Maybe your pet patrols the hallway at the same time every night or waits until you sit down to ask for attention. The tiny habits are usually the ones you miss when you’re away.",
+  "THE LITTLE DETAILS",
+  "Take a picture of something ordinary this week: a favorite nap spot, a toy they won’t give up, or the face they make when they hear dinner coming.",
+  "What’s the most oddly specific thing your pet does every day?"
+ ],
+ "OUTDOORS": [
+  "A LITTLE TIME OUTSIDE",
+  "You don’t need a full day free to get outdoors. A familiar trail, a short walk somewhere green, or coffee on a bench can be enough to change how the rest of your day feels.",
+  "GO SOMEWHERE YOU CAN TAKE YOUR TIME",
+  "Pick a spot you can reach without a big plan. Leave yourself enough time to stop when you find a good view instead of trying to beat the clock.",
+  "Where’s your favorite place to go when you need some fresh air?"
+ ],
+ "HOUSE": [
+  "THE ROOM YOU’D USE EVERY DAY",
+  "Picture coming home and heading straight for your favorite spot. Maybe it’s the kitchen when everyone’s around, or a chair by the window when you finally get five minutes to yourself. Start there when you imagine what you’d want in a home.",
+  "MAKE ONE CORNER FEEL LIKE YOURS",
+  "You don’t have to redo the whole room to enjoy it more. Move the lamp where you actually read, hang something you like looking at, or clear the spot where you want to put your coffee in the morning.",
+  "What’s one detail you’d build your dream house around?"
+ ],
+ "MUSIC": [
+  "THE SONG THAT TAKES YOU BACK",
+  "Some songs put you right back in a car, at a party, or in somebody’s kitchen. You might not have played the whole album in years, but the opening seconds still bring the room back.",
+  "GIVE SOMEBODY A FIRST LISTEN",
+  "Pick a song you love and say what to listen for: the bass line, a lyric, or the moment the beat changes. A little context makes a recommendation feel personal.",
+  "What song takes you back somewhere specific?"
+ ],
+ "POSITIVE": [
+  "THE WIN THAT DIDN’T GET ANNOUNCED",
+  "Not every good thing has an audience. Maybe you made the call you were putting off, cleaned up a corner you’d been ignoring, or gave yourself a proper break. It counts even if nobody saw it.",
+  "TAKE ONE THING INTO NEXT WEEK",
+  "Think about what made a hard day a little easier. If it helped once, you can make room for it again instead of waiting for everything to settle down.",
+  "What’s one thing you’re glad you did this week?"
+ ],
+ "GAMING": [
+  "THE GAME YOU KEEP COMING BACK TO",
+  "Some games are worth opening just to spend time in the world. You know the route, you remember the soundtrack, and you don’t need a new quest to have a good night.",
+  "MAKE ROOM FOR A NEW PLAYER",
+  "If someone wants to join a game you know well, let them take the lead for a bit. Leave room for a wrong turn or a ridiculous plan. That’s often the part everybody remembers.",
+  "What game would you happily start over with a friend?"
+ ],
+ "COD": [
+  "THE MATCH YOU STILL TALK ABOUT",
+  "The games that stick aren’t always the ones on top of the scoreboard. Sometimes it’s a ridiculous comeback, a friend laughing through comms, or a plan that had no business working.",
+  "A DIFFERENT KIND OF SESSION",
+  "Pick one thing to try next time: a loadout you usually ignore, a quieter landing spot, or a few rounds with a teammate who plays differently than you.",
+  "What’s your favorite Call of Duty moment with your squad?"
+ ]
+}
+WEEKLY_OPEN_QUESTIONS = ('What part of this would you pick?', 'Where would you start?', 'What do you look for first?', 'What would you add?')
+def weekly_editorial(key, label, day):
+ first, body, second, follow, question = WEEKLY_EDITORIAL[key]
+ prompt = WEEKLY_OPEN_QUESTIONS[(day.toordinal() // 7) % len(WEEKLY_OPEN_QUESTIONS)]
+ return f'**{label.upper()} — {first}**\n\n{body}\n\n💭 {prompt}\n\n**{label.upper()} — {second}**\n\n{follow}\n\n💬 {question}'
 state=json.loads(STATE.read_text()) if STATE.exists() else {}; hooks=json.loads(os.getenv('DISCORD_WEBHOOKS') or '{}')
 def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',s))).strip().replace('@','＠')
 def save(): STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2))
@@ -265,6 +396,7 @@ if nfl_scores_mode:
  except Exception as e:
   errors.append('NFL')
   print(f'NFL scores: {type(e).__name__}: {e}',file=sys.stderr)
+weekly_destinations = set()
 if not nfl_scores_mode and not cod_events_mode and not live_fights_mode:
  for key,(label,query) in TOPICS.items():
 
@@ -274,8 +406,15 @@ if not nfl_scores_mode and not cod_events_mode and not live_fights_mode:
   try:
    if test: send(key,'🤖 **The Lounge News** — connection successful! '+label); continue
    rec=state.setdefault(key,{'seen':{},'archive':{},'runs':[]}); period=('weekly:'+str(local.date()-dt.timedelta(days=local.weekday()))) if weekly else 'daily:'+str(local.date())
-   if period in rec['runs'] and not preview: continue
-   if key=='POSITIVE':
+   if weekly:
+    destination=CHANNELS.get(key) if BOT_TOKEN else hooks.get(key)
+    if destination and destination in weekly_destinations: continue
+   if period in rec['runs'] and not preview:
+    if weekly and destination: weekly_destinations.add(destination)
+    continue
+   if weekly:
+    msg=weekly_editorial(key,label,local.date())
+   elif key=='POSITIVE':
     msg=f'**{label} — {"Weekly reflection" if weekly else "Daily thought"}**\n'+QUOTES[(local.toordinal()+int(weekly))%len(QUOTES)]+'\n💬 What is one thing you are looking forward to?'
    else:
     fresh=fetch(query); archive=rec['archive']; archive.update({a['id']:a for a in fresh}); archive={i:a for i,a in archive.items() if (now-dt.datetime.fromisoformat(a['date'])).days<7}; rec['archive']=archive
@@ -291,6 +430,7 @@ if not nfl_scores_mode and not cod_events_mode and not live_fights_mode:
     if not selected: msg+='\nNo new qualifying headlines found in the available feed.'
     else: msg+=f'\n📰 {len(selected)} selected reports. See linked sources for full details.\n💬 Which story caught your attention?'
    if not send(key,msg): continue
+   if weekly and destination: weekly_destinations.add(destination)
    if key!='POSITIVE' and not weekly: rec['seen'].update({a['id']:now.isoformat() for a in selected})
    rec['seen']={i:d for i,d in rec['seen'].items() if (now-dt.datetime.fromisoformat(d)).days<30}; rec['runs']=(rec['runs']+[period])[-40:]
    if not preview: save()
