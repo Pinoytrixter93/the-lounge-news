@@ -3,7 +3,7 @@ from urllib.parse import urlencode,urlparse
 import requests,feedparser
 from zoneinfo import ZoneInfo
 from pathlib import Path
-TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"')},'LIVE_FIGHTS':('🥊 Live Fight Alerts','')
+TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"'),'LIVE_FIGHTS':('🥊 Live Fight Alerts','')}
 QUOTES=['Progress is still progress when nobody is watching.','Make room for the things that make ordinary days better.','You can change direction without giving up on yourself.','Small promises kept to yourself can build lasting confidence.','Give yourself time to grow without comparing your timeline.','A difficult day does not erase the work you have done.','Enjoy the life you are building, not just the destination.']
 STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'; live_fights_mode=mode=='live_fights'
 state=json.loads(STATE.read_text()) if STATE.exists() else {}; hooks=json.loads(os.getenv('DISCORD_WEBHOOKS') or '{}')
@@ -32,6 +32,10 @@ CHANNEL_NAMES={
  'LIVE_FIGHTS':['sports']
 }
 BOT_TOKEN=os.getenv('DISCORD_BOT_TOKEN','').strip()
+if os.getenv('GITHUB_EVENT_NAME') != 'workflow_dispatch' or not weekly or local.date().isoformat() != '2026-12-13':
+ raise SystemExit('Only the explicitly requested December 13 Eastern weekly backfill is allowed on this branch.')
+if not BOT_TOKEN:
+ raise SystemExit('Discord bot access is required to verify destinations and check for duplicates.')
 GUILD_ID=os.getenv('DISCORD_GUILD_ID','').strip()
 CHANNEL_OVERRIDES={'FITNESS':'1496734848059047946','FOOD':'1500250221454561351','COD':'1562191339011969035'}
 CHANNEL_OVERRIDES.update(json.loads(os.getenv('DISCORD_CHANNEL_IDS') or '{}'))
@@ -85,7 +89,15 @@ def send(key,msg):
  if BOT_TOKEN:
   channel_id=CHANNELS.get(key)
   if not channel_id: return False
-  api('POST','/channels/'+channel_id+'/messages',json={'content':msg,'allowed_mentions':{'parse':[]},'flags':4})
+  heading=msg.splitlines()[0]
+  messages=api('GET','/channels/'+channel_id+'/messages',params={'limit':50})
+  if any(m.get('content','').splitlines()[:1]==[heading] and (key!='POSITIVE' or m.get('timestamp','').startswith(('2026-12-13','2026-12-14'))) for m in messages):
+   print('ALREADY PRESENT: '+key)
+   return True
+  delivered=api('POST','/channels/'+channel_id+'/messages',json={'content':msg,'allowed_mentions':{'parse':[]},'flags':4})
+  if not delivered.get('id') or str(delivered.get('channel_id'))!=channel_id:
+   raise RuntimeError('Could not verify Discord receipt for '+key)
+  print('DELIVERED: '+key,flush=True)
   return True
  url=hooks.get(key)
  if not url: return False
