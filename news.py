@@ -13,123 +13,123 @@ if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and (not weekly or local.date() 
  raise SystemExit(0)
 WEEKLY_EDITORIAL = {
  "BASKETBALL": [
-  "THE LITTLE PLAYS THAT WIN GAMES",
-  "A late three gets replayed all night. A clean box-out, an extra pass, or someone hustling back on defense usually doesn’t. Watch one possession without following the ball and see what you notice.",
-  "THE PLAYER YOU TRUST",
-  "Every fan has a player they want holding the ball when a game gets tight. Sometimes it’s the star. Sometimes it’s the role player who makes the right read every time.",
-  "Who would you trust with the last possession, and why?"
+  "YOUR PICKUP STARTING FIVE",
+  "You’ve got first pick for a pickup game. Are you taking the best scorer or the person who makes everyone else better?",
+  "THE PLAYER WHO GLUES IT TOGETHER",
+  "A team with five shooters still needs somebody who remembers to set a screen. Give that player some love.",
+  "Who’s your first pick for a five-on-five run?"
  ],
  "BASEBALL": [
-  "THE AT-BAT YOU REMEMBER",
-  "A long at-bat can turn into its own little game. The hitter fouls off a tough pitch, the crowd starts leaning forward, and suddenly everyone wants to see what comes next.",
-  "THE PART BETWEEN THE BIG HITS",
-  "Next time you watch, pick one batter and follow how they work the count. Watching the choices pitch by pitch makes even a quiet inning more interesting.",
-  "Would you rather see a walk-off homer or a pitcher finish a no-hitter?"
+  "BUILD YOUR BALLPARK DAY",
+  "Day game or under the lights? Pick your seats, your snack, and the friend you’re taking.",
+  "THE SOUND OF SUMMER",
+  "Some people remember the score. Others remember hearing the crowd from the concourse before they even saw the field.",
+  "What ballpark would you make a trip for?"
  ],
  "RUGBY": [
-  "THE WORK BEFORE THE TRY",
-  "The player who crosses the line gets the picture, but watch the support runs and quick decisions that made the space. A move looks obvious in the replay because several people did their jobs at once.",
-  "A SMALL THING TO WATCH",
-  "Pick one phase next match and follow the player arriving just behind the ball carrier. You can learn a lot about the shape of the attack before the pass is thrown.",
-  "What hooked you on rugby: a team, a player, or a match?"
+  "YOUR FIRST MATCH",
+  "If you were bringing a friend to their first rugby match, what would you tell them to watch for?",
+  "ONE TEAM TO FOLLOW",
+  "Following one club for a few weeks makes a sport feel different. Suddenly you recognize the faces and care about the close calls.",
+  "Which team would you give a new fan to root for?"
  ],
  "GOLF": [
-  "ONE SHOT WORTH REMEMBERING",
-  "You can have a rough round and still walk off thinking about the one shot that felt exactly right. Sometimes it’s a solid drive. Sometimes it’s just getting out of trouble without making it worse.",
-  "PLAY THE SHOT YOU HAVE",
-  "Before swinging, pick a spot you’d be happy to play from next. That small decision can make an awkward lie feel a lot less dramatic.",
-  "What feels better to you: a clean drive or sinking a long putt?"
+  "NINE HOLES, NO SCORECARD",
+  "A round feels different when you stop keeping score. Take in the course and see which hole you’d replay for fun.",
+  "YOUR IDEAL FOURSOME",
+  "Pick people you’d enjoy spending four hours with, even if none of you plays well.",
+  "Who makes your dream foursome?"
  ],
  "MMA": [
-  "WHAT HAPPENS BEFORE THE FINISH",
-  "A finish can make a fight look simple in hindsight. Watch the feints, the changes in distance, and the moments when someone starts reacting early. That’s often where the story is.",
-  "A DIFFERENT WAY TO WATCH",
-  "Pick one round and watch how the fighters reset after an exchange. The next decision is sometimes more interesting than the exchange itself.",
-  "What makes a fight memorable for you: the finish or the back-and-forth?"
+  "BUILD YOUR WATCHLIST",
+  "One fight can sell someone on an entire sport. Pick a matchup you’d queue up for a friend who’s never watched MMA.",
+  "THE LIVE EXPERIENCE",
+  "There’s a special feeling when a packed room goes quiet because nobody can predict what happens next.",
+  "What fight would you replay for a first-time fan?"
  ],
  "BOXING": [
-  "THE PUNCH THAT SETS THE PACE",
-  "It’s easy to wait for the clean power shot. Try watching the jab for a round instead. Sometimes it’s there to score, sometimes to buy space, and sometimes just to see how the other boxer reacts.",
-  "WATCH THE FEET",
-  "Notice who can step away and still be ready to throw. That little reset tells you a lot about who’s comfortable at that distance.",
-  "Which boxer made you appreciate the finer points of the sport?"
+  "THE WALKOUT YOU REMEMBER",
+  "The first thing you remember about a night of boxing might be the walkout, not the result. A great entrance can get the whole room paying attention.",
+  "A CARD WORTH STAYING UP FOR",
+  "Some matchups are worth getting everyone together for, even if it means a late night.",
+  "Which boxer would get you to organize a watch party?"
  ],
  "WRESTLING": [
-  "THE CROWD TELLS YOU SOMETHING",
-  "A match can look straightforward on paper and still have the whole room standing by the end. Listen for the moment when the crowd stops waiting for the next move and starts caring who wins.",
-  "A FEUD YOU CAN EXPLAIN IN ONE SENTENCE",
-  "The best stories give you someone to pull for and a reason to keep showing up. You don’t need a complicated backstory if the audience understands what each person wants.",
-  "What rivalry would you show someone who’s never watched wrestling?"
+  "THE ENTRANCE THAT GETS YOU UP",
+  "A familiar theme can turn a quiet room into a crowd in seconds. Everybody suddenly knows exactly who’s coming out.",
+  "BOOK ONE DREAM MATCH",
+  "Forget the era or promotion. Pick two wrestlers you’d want to see share a ring.",
+  "Who gets the biggest pop in your dream card?"
  ],
  "BKFC": [
-  "THE MOMENT A ROUND TURNS",
-  "Sometimes the biggest change in a round is quiet: one fighter stops chasing, settles down, and starts making better choices about distance. Watch for that shift when you catch a replay.",
-  "PACE VS. PRESSURE",
-  "Instead of just counting exchanges, notice who decides when they happen. There’s a difference between moving forward and making the other fighter uncomfortable.",
-  "Do you enjoy a patient matchup or a fast-paced one more?"
+  "A CARD YOU’D WATCH WITH FRIENDS",
+  "Some matchups sound intriguing on paper. Others are the ones you’d actually text the group chat about.",
+  "WHAT MAKES YOU COME BACK",
+  "Maybe it’s the personalities or the crowd. Whatever got you to tune in once isn’t always what keeps you watching.",
+  "What would make you show up for a Lounge fight-night watch party?"
  ],
  "FITNESS": [
-  "THE WORKOUT YOU CAN REPEAT",
-  "A big session feels good, but an ordinary workout you can fit in on a busy week is worth keeping. Pick one movement you enjoy and give yourself a simple reason to come back to it.",
-  "MAKE NEXT WEEK EASIER",
-  "Write down what you did and how it felt. Next time you won’t have to guess where to start, and a small improvement is easier to spot.",
-  "What’s one small gym win you’re proud of this week?"
+  "A SMALL WIN COUNTS",
+  "Made it to the gym on a busy day? Took a walk instead of skipping movement altogether? Those are wins even if they don’t come with a personal record.",
+  "MAKE IT EASY TO START",
+  "Set your shoes by the door or put your first exercise in your notes. Pick one thing that makes it easier to get going.",
+  "What makes it easier for you to show up?"
  ],
  "FOOD": [
-  "THE MEAL YOU ACTUALLY WANT TO MAKE",
-  "The useful meal ideas are the ones that sound good when you’re tired. Start with a dish you already love, then find one easy add-on you’ll actually eat: a side of fruit, vegetables you like, or leftovers you can heat up.",
-  "MAKE A LITTLE EXTRA",
-  "If you’re already chopping or cooking, make enough for one more lunch. That second portion is a lot easier to grab when the work is already done.",
-  "What’s your go-to meal when you want something good without a whole project?"
+  "THE LEFTOVER REMIX",
+  "Last night’s chicken and rice can be today’s bowl. Add something crunchy or a sauce you like and it feels like a different lunch.",
+  "LOW-EFFORT FAVORITE",
+  "Think of the meal you’d still cook when you’re tired. A short ingredient list and easy cleanup go a long way.",
+  "What’s one quick meal you’d happily eat twice?"
  ],
  "PETS": [
-  "THE HABIT THAT MAKES YOU LAUGH",
-  "Maybe your pet patrols the hallway at the same time every night or waits until you sit down to ask for attention. The tiny habits are usually the ones you miss when you’re away.",
-  "THE LITTLE DETAILS",
-  "Take a picture of something ordinary this week: a favorite nap spot, a toy they won’t give up, or the face they make when they hear dinner coming.",
-  "What’s the most oddly specific thing your pet does every day?"
+  "THE TOY THEY SHOULDN’T LOVE",
+  "You buy something nice and they choose the cardboard box. Every pet seems to have one favorite that makes absolutely no sense.",
+  "SHOW US THE EVIDENCE",
+  "A blurry couch photo is fine. We want to see the toy, nap spot, or face that comes out when it’s dinner time.",
+  "What’s your pet’s funniest favorite thing?"
  ],
  "OUTDOORS": [
-  "A LITTLE TIME OUTSIDE",
-  "You don’t need a full day free to get outdoors. A familiar trail, a short walk somewhere green, or coffee on a bench can be enough to change how the rest of your day feels.",
-  "GO SOMEWHERE YOU CAN TAKE YOUR TIME",
-  "Pick a spot you can reach without a big plan. Leave yourself enough time to stop when you find a good view instead of trying to beat the clock.",
-  "Where’s your favorite place to go when you need some fresh air?"
+  "YOUR SHORT WINTER ESCAPE",
+  "If you’ve only got an hour, pick a place close by instead of planning the perfect hike. A quiet walk still counts.",
+  "WHAT’S IN YOUR BAG?",
+  "Everybody has one little thing they’re glad they brought, even on a quick outing.",
+  "What’s the one thing you always bring for a chilly walk?"
  ],
  "HOUSE": [
-  "THE ROOM YOU’D USE EVERY DAY",
-  "Picture coming home and heading straight for your favorite spot. Maybe it’s the kitchen when everyone’s around, or a chair by the window when you finally get five minutes to yourself. Start there when you imagine what you’d want in a home.",
-  "MAKE ONE CORNER FEEL LIKE YOURS",
-  "You don’t have to redo the whole room to enjoy it more. Move the lamp where you actually read, hang something you like looking at, or clear the spot where you want to put your coffee in the morning.",
-  "What’s one detail you’d build your dream house around?"
+  "THE LIGHTING UPGRADE",
+  "One warm lamp can make a room feel completely different at night. Try lighting the corner you actually sit in instead of the whole room.",
+  "DREAM HOUSE, ONE DETAIL",
+  "Maybe it’s a window seat or a pantry you can walk into. The small daily luxuries are often more fun to plan than the square footage.",
+  "What’s one feature you’d put in your dream home?"
  ],
  "MUSIC": [
-  "THE SONG THAT TAKES YOU BACK",
-  "Some songs put you right back in a car, at a party, or in somebody’s kitchen. You might not have played the whole album in years, but the opening seconds still bring the room back.",
-  "GIVE SOMEBODY A FIRST LISTEN",
-  "Pick a song you love and say what to listen for: the bass line, a lyric, or the moment the beat changes. A little context makes a recommendation feel personal.",
-  "What song takes you back somewhere specific?"
+  "THE VIDEO YOU NEVER SKIP",
+  "Some music videos still stop you in your tracks, even when you know every shot. Drop the title and tell us what makes it stick.",
+  "DEFJAM THROWBACK",
+  "Let’s build a Lounge watchlist, one pick at a time. Old-school hip-hop, R&B, or a newer video with its own style all belong.",
+  "What music video should open the playlist?"
  ],
  "POSITIVE": [
-  "THE WIN THAT DIDN’T GET ANNOUNCED",
-  "Not every good thing has an audience. Maybe you made the call you were putting off, cleaned up a corner you’d been ignoring, or gave yourself a proper break. It counts even if nobody saw it.",
-  "TAKE ONE THING INTO NEXT WEEK",
-  "Think about what made a hard day a little easier. If it helped once, you can make room for it again instead of waiting for everything to settle down.",
-  "What’s one thing you’re glad you did this week?"
+  "WHAT WENT BETTER THAN EXPECTED?",
+  "It’s easy to remember what went wrong. Think of one thing this week that didn’t turn out as hard as you expected.",
+  "MAKE ROOM FOR A GOOD MOMENT",
+  "A favorite song, a hot shower, or ten quiet minutes can make a rough day a little softer. Save one of those for next week.",
+  "What’s one small thing you’re looking forward to?"
  ],
  "GAMING": [
-  "THE GAME YOU KEEP COMING BACK TO",
-  "Some games are worth opening just to spend time in the world. You know the route, you remember the soundtrack, and you don’t need a new quest to have a good night.",
-  "MAKE ROOM FOR A NEW PLAYER",
-  "If someone wants to join a game you know well, let them take the lead for a bit. Leave room for a wrong turn or a ridiculous plan. That’s often the part everybody remembers.",
-  "What game would you happily start over with a friend?"
+  "PICK A CO-OP NIGHT",
+  "The funniest nights aren’t always the most competitive. Sometimes you just need a game where the squad can make a mess together.",
+  "THE EASY INVITE",
+  "One quick round is a better invitation than a four-hour commitment. Pick a game a friend can jump into without homework.",
+  "What co-op game should The Lounge try together?"
  ],
  "COD": [
-  "THE MATCH YOU STILL TALK ABOUT",
-  "The games that stick aren’t always the ones on top of the scoreboard. Sometimes it’s a ridiculous comeback, a friend laughing through comms, or a plan that had no business working.",
-  "A DIFFERENT KIND OF SESSION",
-  "Pick one thing to try next time: a loadout you usually ignore, a quieter landing spot, or a few rounds with a teammate who plays differently than you.",
-  "What’s your favorite Call of Duty moment with your squad?"
+  "THE MAP YOU’D BRING BACK",
+  "Every squad has a map it can still picture years later. Maybe it was balanced, maybe it wasn’t. You still knew where everybody would go.",
+  "ONE ROUND FOR OLD TIMES",
+  "Pick the mode you’d queue if the whole old squad showed up tonight. It doesn’t have to be the newest one.",
+  "What classic map or mode would you bring back first?"
  ]
 }
 WEEKLY_OPEN_QUESTIONS = ('What part of this would you pick?', 'Where would you start?', 'What do you look for first?', 'What would you add?')
