@@ -3,7 +3,7 @@ from urllib.parse import urlencode,urlparse
 import requests,feedparser
 from zoneinfo import ZoneInfo
 from pathlib import Path
-TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"'),'LIVE_FIGHTS':('🥊 Live Fight Alerts','')}
+TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"'),'POE2':('🎮 Path of Exile 2',''),'LIVE_FIGHTS':('🥊 Live Fight Alerts','')}
 QUOTES=['Progress is still progress when nobody is watching.','Make room for the things that make ordinary days better.','You can change direction without giving up on yourself.','Small promises kept to yourself can build lasting confidence.','Give yourself time to grow without comparing your timeline.','A difficult day does not erase the work you have done.','Enjoy the life you are building, not just the destination.']
 STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'; live_fights_mode=mode=='live_fights'
 # Re-enable only weekly community posts. Other automatic modes were failing
@@ -133,7 +133,29 @@ WEEKLY_EDITORIAL = {
  ]
 }
 WEEKLY_OPEN_QUESTIONS = ('What part of this would you pick?', 'Where would you start?', 'What do you look for first?', 'What would you add?')
+def poe2_weekly(label, day):
+ title='I couldn’t verify a fresh official update this week.'
+ try:
+  response=requests.get('https://store.steampowered.com/feeds/news/app/2694490/?l=english',timeout=12)
+  response.raise_for_status()
+  releases=[]
+  for entry in feedparser.parse(response.content).entries:
+   published=entry.get('published_parsed')
+   if not published: continue
+   stamp=dt.datetime(*published[:6],tzinfo=dt.timezone.utc)
+   if not now-dt.timedelta(days=7)<=stamp<=now: continue
+   headline=clean(entry.get('title',''))
+   if headline: releases.append((stamp,headline))
+  if releases:
+   headline=re.sub(r'[^\w\s.,:;!?()&/’–—+-]', '',max(releases)[1])[:180].strip()
+   if headline: title=f'Latest from Grinding Gear Games: {headline}'
+ except (requests.RequestException,ValueError,TypeError):
+  print('POE2 official news feed unavailable',file=sys.stderr)
+ questions=('What build are you playing right now?', 'Which boss gave you the most trouble this week?', 'What’s one tip you’d give a new player?', 'What loot drop made your week?')
+ question=questions[(day.toordinal()//7)%len(questions)]
+ return f'**{label.upper()} — THIS WEEK IN WRAECLAST**\n\n{title}\n\n💭 What change would you like to see next?\n\n**{label.upper()} — BUILD CHECK**\n\nCompare notes with another Exile. New players and veterans are welcome.\n\n💬 {question}'
 def weekly_editorial(key, label, day):
+ if key=='POE2': return poe2_weekly(label,day)
  first, body, second, follow, question = WEEKLY_EDITORIAL[key]
  prompt = WEEKLY_OPEN_QUESTIONS[(day.toordinal() // 7) % len(WEEKLY_OPEN_QUESTIONS)]
  return f'**{label.upper()} — {first}**\n\n{body}\n\n💭 {prompt}\n\n**{label.upper()} — {second}**\n\n{follow}\n\n💬 {question}'
@@ -160,12 +182,14 @@ CHANNEL_NAMES={
  'POSITIVE':['positive-thoughts-quotes','positive-thoughts-and-quotes','positive-thoughts','positive-quotes','motivation'],
  'GAMING':['gaming-news','gaming','video-games'],
  'COD':['call-of-duty','call-of-duty-news','cod','cod-news','callofduty'],
+ 'POE2':[],
  'LIVE_FIGHTS':['sports']
 }
 BOT_TOKEN=os.getenv('DISCORD_BOT_TOKEN','').strip()
 GUILD_ID=os.getenv('DISCORD_GUILD_ID','').strip()
 CHANNEL_OVERRIDES={'FITNESS':'1496734848059047946','FOOD':'1500250221454561351','COD':'1562191339011969035'}
 CHANNEL_OVERRIDES.update(json.loads(os.getenv('DISCORD_CHANNEL_IDS') or '{}'))
+CHANNEL_OVERRIDES['POE2']='1496732941726908456'
 def normalize_channel(name):
  return re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-')
 def api(method,path,**kw):
@@ -405,6 +429,8 @@ if not nfl_scores_mode and not cod_events_mode and not live_fights_mode:
  for key,(label,query) in TOPICS.items():
 
   if key=='LIVE_FIGHTS': continue
+  if key=='POE2' and not weekly: continue
+  if key=='POE2' and not BOT_TOKEN: continue
   if weekly and key=='NFL': continue
   if not preview and key not in CHANNELS and (BOT_TOKEN or key not in hooks): continue
   try:
