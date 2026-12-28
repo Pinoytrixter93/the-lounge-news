@@ -6,12 +6,14 @@ from pathlib import Path
 TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"'),'POE2':('🎮 Path of Exile 2',''),'LIVE_FIGHTS':('🥊 Live Fight Alerts','')}
 QUOTES=['Progress is still progress when nobody is watching.','Make room for the things that make ordinary days better.','You can change direction without giving up on yourself.','Small promises kept to yourself can build lasting confidence.','Give yourself time to grow without comparing your timeline.','A difficult day does not erase the work you have done.','Enjoy the life you are building, not just the destination.']
 STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'; live_fights_mode=mode=='live_fights'
-# Sunday community posts plus the Friday NFL schedule requested Dec. 28.
+# Sunday community posts, Friday NFL and Monday NBA schedules requested Dec. 28.
 # Reuse the existing daily 9:17 AM ET scheduled job; do not re-enable other modes.
 nfl_schedule_mode = (os.getenv('GITHUB_EVENT_NAME') == 'schedule' and mode == 'daily'
                      and local.weekday() == 4 and local.date() >= dt.date(2027,1,1))
-if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and not ((weekly and local.date() >= dt.date(2026,12,20)) or nfl_schedule_mode):
- print('No post: only Sunday community announcements and Friday NFL schedules are enabled.')
+nba_schedule_mode = (os.getenv('GITHUB_EVENT_NAME') == 'schedule' and mode == 'daily'
+                     and local.weekday() == 0 and local.date() >= dt.date(2027,1,4))
+if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and not ((weekly and local.date() >= dt.date(2026,12,20)) or nfl_schedule_mode or nba_schedule_mode):
+ print('No post: only Sunday community announcements, Friday NFL and Monday NBA schedules are enabled.')
  raise SystemExit(0)
 WEEKLY_EDITORIAL = {
  "BASKETBALL": [
@@ -350,6 +352,92 @@ def nfl_friday_schedule(test_only=False):
   save()
  print(('NFL SCHEDULE TEST DELIVERED: ' if test_only else 'NFL SCHEDULE DELIVERED: ')+key,flush=True)
 
+def nba_weekly_schedule(test_only=False):
+ # A complete Monday–Sunday calendar week, shown in Eastern Time.
+ # Use the bot so Discord's receipt verifies the intended server channel.
+ if not BOT_TOKEN or 'BASKETBALL' not in CHANNELS:
+  raise RuntimeError('NBA schedule: basketball channel unavailable; no post sent')
+ start=local.date()-dt.timedelta(days=local.weekday())
+ end=start+dt.timedelta(days=6)
+ key='nba_schedule:'+start.isoformat()
+ rec=state.setdefault('BASKETBALL',{'seen':{},'archive':{},'runs':[]})
+ if not test_only and key in rec.get('runs',[]):
+  print('NBA SCHEDULE ALREADY DELIVERED: '+key,flush=True)
+  return
+ # One calendar date per request, including across New Year.
+ events=[]
+ for offset in range(7):
+  query_day=start+dt.timedelta(days=offset)
+  response=requests.get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard',
+       params={'dates':query_day.strftime('%Y%m%d'),'limit':100},
+       headers={'User-Agent':'TheLoungeNews/1.3'},timeout=20)
+  response.raise_for_status()
+  board=response.json()
+  if not isinstance(board,dict) or not isinstance(board.get('events'),list):
+   raise ValueError('NBA schedule source unavailable or invalid for '+query_day.isoformat())
+  events.extend(board['events'])
+ eastern=ZoneInfo('America/New_York')
+ rows={start+dt.timedelta(days=offset):[] for offset in range(7)}
+ ids=set()
+ for game in events:
+  eid=str(game.get('id') or '')
+  if not eid: raise ValueError('NBA schedule game ID missing')
+  stamp=dt.datetime.fromisoformat(game['date'].replace('Z','+00:00'))
+  if stamp.tzinfo is None: raise ValueError('NBA schedule timezone missing')
+  stamp=stamp.astimezone(eastern)
+  if not start<=stamp.date()<=end or eid in ids: continue
+  comp=game.get('competitions',[{}])[0]
+  teams=comp.get('competitors',[])
+  away=next((x for x in teams if x.get('homeAway')=='away'),None)
+  home=next((x for x in teams if x.get('homeAway')=='home'),None)
+  if not away or not home: raise ValueError('NBA schedule team data incomplete')
+  def team_name(team):
+   return clean(team['team'].get('shortDisplayName') or team['team'].get('displayName') or team['team'].get('abbreviation') or '')
+  an,hn=team_name(away),team_name(home)
+  if not an or not hn: raise ValueError('NBA schedule team name missing')
+  status=game.get('status',{}).get('type',{})
+  if not status.get('name') and not status.get('state'):
+   raise ValueError('NBA schedule game status missing')
+  state_name=str(status.get('name','')).upper()
+  detail=str(status.get('detail','')).lower()
+  clock=stamp.strftime('%I:%M %p').lstrip('0')
+  if 'CANCEL' in state_name: clock='Canceled'
+  elif 'POSTPON' in state_name: clock='Postponed'
+  elif status.get('completed'): clock+=' · Final'
+  elif status.get('state')=='in': clock+=' · In progress'
+  elif comp.get('timeValid') is False or 'TBD' in state_name or 'tbd' in detail: clock='Time TBD'
+  rows[stamp.date()].append((stamp, f'{an} @ {hn}',clock))
+  ids.add(eid)
+ if not ids:
+  print('NBA SCHEDULE SKIPPED: no listed games in '+start.isoformat()+' to '+end.isoformat(),flush=True)
+  return
+ # One self-contained mobile-friendly card; no split messages or partial delivery.
+ fields=[]
+ for day,games in rows.items():
+  day_rows=[f'**{clock}** · {match}' for _,match,clock in sorted(games)]
+  field='\n'.join(day_rows) if day_rows else 'No games listed.'
+  if len(field)>1024: raise ValueError('NBA schedule too long for Discord day field')
+  fields.append({'name':day.strftime('%A, %b %d'),'value':field,'inline':False})
+ title='🏀 THE LOUNGE | NBA WEEKLY SCHEDULE'
+ if test_only: title='🧪 TEST PREVIEW | THE LOUNGE NBA WEEKLY SCHEDULE'
+ description=f'📅 {start:%b %d, %Y} – {end:%b %d, %Y}\n**{len(ids)} games listed • All times Eastern**'
+ footer='ESPN schedule • Game times are subject to change.'
+ total=len(title)+len(description)+len(footer)+sum(len(f['name'])+len(f['value']) for f in fields)
+ if total>5900: raise ValueError('NBA schedule too long for Discord embed')
+ embed={'title':title,'description':description,'color':0xF65A18,
+        'url':'https://www.espn.com/nba/schedule','fields':fields,
+        'footer':{'text':footer}}
+ channel_id=CHANNELS['BASKETBALL']
+ result=api('POST','/channels/'+channel_id+'/messages',json={
+       'content':'🏀 Which matchup are you watching this week?',
+       'allowed_mentions':{'parse':[]},'embeds':[embed]})
+ if not result.get('id') or str(result.get('channel_id'))!=channel_id:
+  raise RuntimeError('Discord receipt missing or basketball destination mismatch')
+ if not test_only:
+  rec['runs']=(rec.get('runs',[])+[key])[-60:]
+  save()
+ print(('NBA SCHEDULE TEST DELIVERED: ' if test_only else 'NBA SCHEDULE DELIVERED: ')+key+' | games='+str(len(ids)),flush=True)
+
 def nfl_week_score_report():
  # Find the most recently completed regular-season or playoff matchup.
  # Do not guess results or publish an incomplete week.
@@ -492,6 +580,22 @@ if mode=='nfl_schedule_test':
   print(f'NFL SCHEDULE TEST FAILED: {type(e).__name__}: {e}',file=sys.stderr)
   sys.exit(1)
  sys.exit(0)
+if mode=='nba_schedule_test':
+ # One authorized preview on Dec. 28, separate from recurring state.
+ if os.getenv('GITHUB_EVENT_NAME') != 'push' or local.date() != dt.date(2026,12,28) or os.getenv('GITHUB_RUN_ATTEMPT','1') != '1':
+  print('NBA SCHEDULE TEST SKIPPED: not the authorized one-time run')
+  sys.exit(0)
+ try: nba_weekly_schedule(test_only=True)
+ except Exception as e:
+  print(f'NBA SCHEDULE TEST FAILED: {type(e).__name__}: {e}',file=sys.stderr)
+  sys.exit(1)
+ sys.exit(0)
+if nba_schedule_mode:
+ try: nba_weekly_schedule()
+ except Exception as e:
+  print(f'NBA SCHEDULE FAILED: {type(e).__name__}: {e}',file=sys.stderr)
+  sys.exit(1)
+ sys.exit(0)
 if nfl_schedule_mode:
  try: nfl_friday_schedule()
  except Exception as e:
@@ -557,3 +661,4 @@ if not nfl_scores_mode and not cod_events_mode and not live_fights_mode:
    errors.append(key)
    print(f'{key}: {type(e).__name__}: {e}',file=sys.stderr)
 if errors: sys.exit(1)
+
