@@ -1,0 +1,26 @@
+name: One-time NFL schedule test
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nfl-schedule-test-2026-12-28.yml']
+permissions:
+  contents: read
+concurrency:
+  group: lounge-news
+  cancel-in-progress: false
+jobs:
+  test-football:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 feedparser==6.0.12
+      - run: python news.py
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: '1484725499845541890'
+          MODE: nfl_schedule_test
