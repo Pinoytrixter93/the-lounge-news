@@ -292,10 +292,15 @@ def nfl_friday_schedule(test_only=False):
  if not test_only and key in rec.get('runs',[]):
   print('NFL SCHEDULE ALREADY DELIVERED: '+key)
   return
- board=espn_nfl_scoreboard({'dates':start.strftime('%Y%m%d')+'-'+end.strftime('%Y%m%d'),'limit':100})
- if not isinstance(board.get('events'),list):
-  raise ValueError('NFL schedule source unavailable or invalid')
- events=board['events']
+ # ESPN rejects some multi-day date ranges across a calendar-year boundary.
+ # Query each calendar day; discard duplicate game IDs before formatting.
+ events=[]
+ for offset in range(7):
+  query_day=start+dt.timedelta(days=offset)
+  board=espn_nfl_scoreboard({'dates':query_day.strftime('%Y%m%d'),'limit':100})
+  if not isinstance(board.get('events'),list):
+   raise ValueError('NFL schedule source unavailable or invalid for '+query_day.isoformat())
+  events.extend(board['events'])
  eastern=ZoneInfo('America/New_York')
  rows=[]
  ids=set()
