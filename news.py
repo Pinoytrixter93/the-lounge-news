@@ -6,10 +6,12 @@ from pathlib import Path
 TOPICS={'NFL':('🏈 NFL','NFL football'),'BASKETBALL':('🏀 Basketball','NBA OR WNBA OR college basketball'),'BASEBALL':('⚾ Baseball','MLB baseball'),'RUGBY':('🏉 Rugby','rugby union OR rugby league'),'GOLF':('⛳ Golf & Bikini Golf','PGA OR LPGA OR "bikini golf"'),'MMA':('🥋 MMA & UFC','UFC OR MMA fighting'),'BOXING':('🥊 Boxing','professional boxing fight'),'WRESTLING':('🤼 Wrestling & WWE','WWE OR AEW wrestling'),'BKFC':('👊 BKFC','BKFC bare knuckle fighting'),'FITNESS':('💪 Fitness','strength training fitness research'),'FOOD':('🥗 Healthy Foods','healthy nutrition food research'),'PETS':('🐶 Pets','pet health animal welfare'),'OUTDOORS':('🏕️ Outdoor Activities','hiking camping outdoor recreation'),'HOUSE':('🏡 Dream House','housing market mortgage home design'),'MUSIC':('🎵 Music','music album releases artists'),'POSITIVE':('❤️ Positive Thoughts & Quotes',''),'GAMING':('🎮 Gaming News','video game releases gaming news'),'COD':('🎮 Call of Duty','"Call of Duty" Warzone OR "Modern Warfare" OR "Black Ops" OR Zombies OR "Call of Duty Mobile" OR "Call of Duty League"'),'POE2':('🎮 Path of Exile 2',''),'LIVE_FIGHTS':('🥊 Live Fight Alerts','')}
 QUOTES=['Progress is still progress when nobody is watching.','Make room for the things that make ordinary days better.','You can change direction without giving up on yourself.','Small promises kept to yourself can build lasting confidence.','Give yourself time to grow without comparing your timeline.','A difficult day does not erase the work you have done.','Enjoy the life you are building, not just the destination.']
 STATE=Path('state.json'); now=dt.datetime.now(dt.timezone.utc); local=now.astimezone(ZoneInfo('America/New_York')); mode=os.getenv('MODE','daily'); preview=mode=='preview'; test=mode=='test'; weekly=mode=='weekly'; nfl_scores_mode=mode=='nfl_scores'; cod_events_mode=mode=='cod_events'; live_fights_mode=mode=='live_fights'
-# Re-enable only weekly community posts. Other automatic modes were failing
-# before this change, and are intentionally not resumed here.
-if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and (not weekly or local.date() < dt.date(2026,12,20)):
- print('No post: only future Sunday community announcements are enabled.')
+# Sunday community posts plus the Friday NFL schedule requested Dec. 28.
+# Reuse the existing daily 9:17 AM ET scheduled job; do not re-enable other modes.
+nfl_schedule_mode = (os.getenv('GITHUB_EVENT_NAME') == 'schedule' and mode == 'daily'
+                     and local.weekday() == 4 and local.date() >= dt.date(2027,1,1))
+if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and not ((weekly and local.date() >= dt.date(2026,12,20)) or nfl_schedule_mode):
+ print('No post: only Sunday community announcements and Friday NFL schedules are enabled.')
  raise SystemExit(0)
 WEEKLY_EDITORIAL = {
  "BASKETBALL": [
@@ -277,6 +279,70 @@ def espn_nfl_scoreboard(params):
                 params=params,headers={'User-Agent':'TheLoungeNews/1.2'},timeout=20)
  r.raise_for_status()
  return r.json()
+def nfl_friday_schedule():
+ # Thursday through Wednesday covers the Friday's NFL game week, including
+ # Thursday night games and any flexed or rescheduled later games.
+ if not BOT_TOKEN or 'NFL' not in CHANNELS:
+  raise RuntimeError('NFL schedule: football channel unavailable; no post sent')
+ start=local.date()-dt.timedelta(days=1)
+ end=start+dt.timedelta(days=6)
+ key='nfl_schedule:'+start.isoformat()
+ rec=state.setdefault('NFL',{'seen':{},'archive':{},'runs':[]})
+ if key in rec.get('runs',[]):
+  print('NFL SCHEDULE ALREADY DELIVERED: '+key)
+  return
+ board=espn_nfl_scoreboard({'dates':start.strftime('%Y%m%d')+'-'+end.strftime('%Y%m%d'),'limit':100})
+ if not isinstance(board.get('events'),list):
+  raise ValueError('NFL schedule source unavailable or invalid')
+ events=board['events']
+ eastern=ZoneInfo('America/New_York')
+ rows=[]
+ ids=set()
+ for game in events:
+  if game.get('season',{}).get('type') not in (1,2,3): continue
+  eid=str(game.get('id') or '')
+  if not eid or eid in ids: continue
+  stamp=dt.datetime.fromisoformat(game['date'].replace('Z','+00:00')).astimezone(eastern)
+  if not start<=stamp.date()<=end: continue
+  comp=game.get('competitions',[{}])[0]
+  teams=comp.get('competitors',[])
+  away=next((x for x in teams if x.get('homeAway')=='away'),None)
+  home=next((x for x in teams if x.get('homeAway')=='home'),None)
+  if not away or not home: raise ValueError('NFL schedule team data incomplete')
+  an=clean(away['team'].get('displayName') or away['team'].get('abbreviation') or '')
+  hn=clean(home['team'].get('displayName') or home['team'].get('abbreviation') or '')
+  if not an or not hn: raise ValueError('NFL schedule team names incomplete')
+  status=game.get('status',{}).get('type',{})
+  state_name=str(status.get('name','')).upper()
+  detail=str(status.get('detail','')).lower()
+  if 'CANCEL' in state_name: clock='Canceled'
+  elif 'POSTPON' in state_name: clock='Postponed'
+  elif status.get('completed'): clock=stamp.strftime('%I:%M %p').lstrip('0')+' · Final'
+  elif status.get('state')=='in': clock=stamp.strftime('%I:%M %p').lstrip('0')+' · In progress'
+  elif comp.get('timeValid') is False or 'TBD' in state_name or 'tbd' in detail: clock='Time TBD'
+  else: clock=stamp.strftime('%I:%M %p').lstrip('0')
+  rows.append((stamp, f'• {an} @ {hn} — {clock}'))
+  ids.add(eid)
+ if not rows:
+  print('NFL SCHEDULE SKIPPED: no listed games in '+start.isoformat()+' to '+end.isoformat())
+  return
+ rows.sort(key=lambda row:row[0])
+ lines=[f'🏈 **THE LOUNGE | NFL WEEKLY SCHEDULE**',
+        f'📅 {start:%b %d} – {end:%b %d, %Y} • All times Eastern']
+ prev=None
+ for stamp,row in rows:
+  if stamp.date()!=prev:
+   lines.append(f'\n**{stamp:%A, %b %d}**')
+   prev=stamp.date()
+  lines.append(row)
+ lines.extend(['','🗓️ Game times are subject to change. [ESPN NFL schedule](https://www.espn.com/nfl/schedule)','💬 Which matchup are you watching this week?'])
+ msg='\n'.join(lines)
+ if len(msg)>1950: raise ValueError('NFL schedule too long for one Discord post')
+ if not send('NFL',msg): raise RuntimeError('NFL schedule not delivered')
+ rec['runs']=(rec.get('runs',[])+[key])[-60:]
+ save()
+ print('NFL SCHEDULE DELIVERED: '+key,flush=True)
+
 def nfl_week_score_report():
  # Find the most recently completed regular-season or playoff matchup.
  # Do not guess results or publish an incomplete week.
@@ -409,6 +475,12 @@ def live_fight_alerts():
                  if (now-dt.datetime.fromisoformat(v)).days<35}
  save()
 errors=[]
+if nfl_schedule_mode:
+ try: nfl_friday_schedule()
+ except Exception as e:
+  print(f'NFL SCHEDULE FAILED: {type(e).__name__}: {e}',file=sys.stderr)
+  sys.exit(1)
+ sys.exit(0)
 if live_fights_mode:
  try: live_fight_alerts()
  except Exception as e:
