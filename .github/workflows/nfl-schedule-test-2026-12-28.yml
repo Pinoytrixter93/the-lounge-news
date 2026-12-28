@@ -24,3 +24,4 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_GUILD_ID: '1484725499845541890'
           MODE: nfl_schedule_test
+# Retry once after the original test failed before sending any Discord message.
