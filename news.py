@@ -279,16 +279,17 @@ def espn_nfl_scoreboard(params):
                 params=params,headers={'User-Agent':'TheLoungeNews/1.2'},timeout=20)
  r.raise_for_status()
  return r.json()
-def nfl_friday_schedule():
+def nfl_friday_schedule(test_only=False):
  # Thursday through Wednesday covers the Friday's NFL game week, including
  # Thursday night games and any flexed or rescheduled later games.
  if not BOT_TOKEN or 'NFL' not in CHANNELS:
   raise RuntimeError('NFL schedule: football channel unavailable; no post sent')
- start=local.date()-dt.timedelta(days=1)
+ friday=local.date()+dt.timedelta(days=(4-local.weekday())%7) if test_only else local.date()
+ start=friday-dt.timedelta(days=1)
  end=start+dt.timedelta(days=6)
  key='nfl_schedule:'+start.isoformat()
  rec=state.setdefault('NFL',{'seen':{},'archive':{},'runs':[]})
- if key in rec.get('runs',[]):
+ if not test_only and key in rec.get('runs',[]):
   print('NFL SCHEDULE ALREADY DELIVERED: '+key)
   return
  board=espn_nfl_scoreboard({'dates':start.strftime('%Y%m%d')+'-'+end.strftime('%Y%m%d'),'limit':100})
@@ -327,7 +328,7 @@ def nfl_friday_schedule():
   print('NFL SCHEDULE SKIPPED: no listed games in '+start.isoformat()+' to '+end.isoformat())
   return
  rows.sort(key=lambda row:row[0])
- lines=[f'🏈 **THE LOUNGE | NFL WEEKLY SCHEDULE**',
+ lines=[f'🏈 **THE LOUNGE | NFL WEEKLY SCHEDULE**' if not test_only else '🧪 **TEST POST | THE LOUNGE NFL WEEKLY SCHEDULE**',
         f'📅 {start:%b %d} – {end:%b %d, %Y} • All times Eastern']
  prev=None
  for stamp,row in rows:
@@ -339,9 +340,10 @@ def nfl_friday_schedule():
  msg='\n'.join(lines)
  if len(msg)>1950: raise ValueError('NFL schedule too long for one Discord post')
  if not send('NFL',msg): raise RuntimeError('NFL schedule not delivered')
- rec['runs']=(rec.get('runs',[])+[key])[-60:]
- save()
- print('NFL SCHEDULE DELIVERED: '+key,flush=True)
+ if not test_only:
+  rec['runs']=(rec.get('runs',[])+[key])[-60:]
+  save()
+ print(('NFL SCHEDULE TEST DELIVERED: ' if test_only else 'NFL SCHEDULE DELIVERED: ')+key,flush=True)
 
 def nfl_week_score_report():
  # Find the most recently completed regular-season or playoff matchup.
@@ -475,6 +477,16 @@ def live_fight_alerts():
                  if (now-dt.datetime.fromisoformat(v)).days<35}
  save()
 errors=[]
+if mode=='nfl_schedule_test':
+ # One-time test, restricted to this requested date and first workflow attempt.
+ if os.getenv('GITHUB_EVENT_NAME') != 'push' or local.date() != dt.date(2026,12,28) or os.getenv('GITHUB_RUN_ATTEMPT','1') != '1':
+  print('NFL SCHEDULE TEST SKIPPED: not the authorized one-time run')
+  sys.exit(0)
+ try: nfl_friday_schedule(test_only=True)
+ except Exception as e:
+  print(f'NFL SCHEDULE TEST FAILED: {type(e).__name__}: {e}',file=sys.stderr)
+  sys.exit(1)
+ sys.exit(0)
 if nfl_schedule_mode:
  try: nfl_friday_schedule()
  except Exception as e:
