@@ -1,0 +1,26 @@
+name: LNGE Server Tag Poster
+on:
+  schedule:
+    - cron: '0 19 * * 2'
+      timezone: America/New_York
+  push:
+    paths:
+      - '.github/workflows/lnge-tag-poster.yml'
+      - 'assets/lnge-server-tag-mushroom.png'
+      - 'post_lnge_tag.py'
+permissions:
+  contents: read
+concurrency:
+  group: lnge-tag-poster
+  cancel-in-progress: false
+jobs:
+  poster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 post_lnge_tag.py
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
