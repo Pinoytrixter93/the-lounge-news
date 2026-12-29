@@ -51,8 +51,13 @@ def get(path):
         sys.exit("Discord connection failed; no message sent.")
 
 channel = get("/channels/" + CHANNEL)
-if str(channel.get("guild_id")) != GUILD or str(channel.get("id")) != CHANNEL or channel.get("type") not in (0,5) or channel.get("name") != "general":
-    sys.exit("Destination check failed; no message sent.")
+# The owner-provided #general channel ID is authoritative; Discord names may use emojis.
+if str(channel.get("guild_id")) != GUILD:
+    sys.exit("Destination guild mismatch; no message sent.")
+if str(channel.get("id")) != CHANNEL:
+    sys.exit("Destination channel ID mismatch; no message sent.")
+if channel.get("type") not in (0,5):
+    sys.exit("Destination is not a text or announcement channel; no message sent.")
 bot = get("/users/@me")
 if not bot.get("bot"):
     sys.exit("Credential is not a bot; no message sent.")
