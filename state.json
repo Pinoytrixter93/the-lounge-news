@@ -696,7 +696,8 @@
     },
     "runs": [
       "daily:2026-12-09",
-      "weekly:2026-12-07"
+      "weekly:2026-12-07",
+      "nfl_schedule:2026-12-31"
     ]
   },
   "BASKETBALL": {
